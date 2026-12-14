@@ -33,7 +33,7 @@ export default function Account() {
   useEffect(() => {
     let active = true;
     fetch('/api/auth/me', { credentials: 'same-origin' })
-      .then((response) => response.ok ? response.json() : { user: null })
+      .then((response) => response.ok ? response.json() as Promise<{ user?: AuthUser | null }> : { user: null })
       .then((data) => { if (active && data.user) setUser(data.user); })
       .catch(() => undefined);
     return () => { active = false; };
@@ -59,7 +59,7 @@ export default function Account() {
         throw new Error(detail || `Server returned a non-JSON response (HTTP ${response.status}).`);
       }
       if (!response.ok) throw new Error(data.error || `Authentication failed (HTTP ${response.status}).`);
-      setUser(data.user);
+      setUser(data.user ?? null);
       setMessage(data.message || 'You are signed in to Novaris ID.');
       setPassword('');
     } catch (error) {
