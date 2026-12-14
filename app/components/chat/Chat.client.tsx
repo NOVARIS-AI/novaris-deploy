@@ -193,6 +193,41 @@ export const ChatImpl = memo(
 
     // const _supabaseAlert = undefined;
     const { activeProviders, promptId, autoSelectTemplate, contextOptimizationEnabled } = useSettings();
+    const [environmentProviders, setEnvironmentProviders] = useState<string[]>([]);
+
+    useEffect(() => {
+      let active = true;
+      fetch('/api/configured-providers')
+        .then((response) => (response.ok ? response.json() : { providers: [] }))
+        .then((data: { providers?: Array<{ name: string; isConfigured: boolean }> }) => {
+          if (active) setEnvironmentProviders((data.providers || []).filter((item) => item.isConfigured).map((item) => item.name));
+        })
+        .catch((error) => console.error('Could not detect server-configured providers:', error));
+      return () => { active = false; };
+    }, []);
+
+    const availableProviders = useMemo(() => {
+      const configuredGoogle = environmentProviders.includes('Google')
+        ? PROVIDER_LIST.find((item) => item.name === 'Google')
+        : undefined;
+      if (!configuredGoogle) return activeProviders;
+      const readyGoogle = { ...configuredGoogle, isEnvironmentReady: true } as ProviderInfo;
+      return [...activeProviders.filter((item) => item.name !== 'Google'), readyGoogle];
+    }, [activeProviders, environmentProviders]);
+
+    useEffect(() => {
+      if (!environmentProviders.includes('Google') || Cookies.get('selectedProvider')) return;
+      const google = PROVIDER_LIST.find((item) => item.name === 'Google');
+      const firstModel = google?.staticModels?.[0];
+      if (google) {
+        setProvider({ ...google, isEnvironmentReady: true } as ProviderInfo);
+        setSecureCookie('selectedProvider', 'Google', { expires: 30 });
+      }
+      if (firstModel) {
+        setModel(firstModel.name);
+        setSecureCookie('selectedModel', firstModel.name, { expires: 30 });
+      }
+    }, [environmentProviders]);
 
     const smokeTestMode =
       import.meta.env.DEV && new URLSearchParams(window.location.search).get('smokeTest') === 'true';
@@ -985,7 +1020,7 @@ export const ChatImpl = memo(
         setModel={handleModelChange}
         provider={provider}
         setProvider={handleProviderChange}
-        providerList={smokeTestMode ? [SMOKE_TEST_PROVIDER] : activeProviders}
+        providerList={smokeTestMode ? [SMOKE_TEST_PROVIDER] : availableProviders}
         handleInputChange={(e) => {
           onTextareaChange(e);
           debouncedCachePrompt(e);
