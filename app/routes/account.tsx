@@ -61,6 +61,7 @@ export default function Account() {
             <p className="mt-4 text-xs font-semibold uppercase tracking-[.22em] text-violet-300">One identity. Novaris.</p>
             <h1 className="mt-2 text-2xl font-semibold">{user ? 'Your Novaris ID' : mode === 'login' ? 'Welcome back' : 'Create your account'}</h1>
             <p className="mt-2 text-sm text-zinc-400">{user ? 'Your account is connected to this browser session.' : 'Sign in or create an account to use Novaris Deploy.'}</p>
+            {!user && <Link to="/account/recovery" className="mt-3 inline-block text-sm text-violet-300 hover:text-violet-200">Forgot password or verify email?</Link>}
           </div>
           {user ? (
             <div className="space-y-4">
