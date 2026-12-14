@@ -8,9 +8,9 @@ type OAuthEnv = {
 };
 type Profile = { id: string; email: string; name: string; verified: boolean };
 
-function redirect(url: string, cookie?: string) {
+function redirect(url: string, cookies?: string | string[]) {
   const headers = new Headers({ Location: url, 'Cache-Control': 'no-store' });
-  if (cookie) headers.append('Set-Cookie', cookie);
+  for (const cookie of (Array.isArray(cookies) ? cookies : cookies ? [cookies] : [])) headers.append('Set-Cookie', cookie);
   return new Response(null, { status: 302, headers });
 }
 function readCookie(request: Request, name: string) {
@@ -93,7 +93,7 @@ export async function loader({ request, params, context }: LoaderFunctionArgs) {
     }
     const session = await createSession(db, userId);
     await db.prepare('UPDATE novaris_users SET last_login_at = CURRENT_TIMESTAMP WHERE id = ?').bind(userId).run();
-    return redirect(new URL('/', request.url).toString(), `${clearCookie}, ${session.cookie}`);
+    return redirect(new URL('/', request.url).toString(), [clearCookie, session.cookie]);
   } catch {
     return fail('oauth_failed');
   }
