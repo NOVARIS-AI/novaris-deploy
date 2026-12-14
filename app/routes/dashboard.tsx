@@ -20,8 +20,8 @@ export default function Dashboard() {
   useEffect(() => {
     let active = true;
     Promise.all([
-      fetch('/api/configured-providers').then((r) => r.ok ? r.json() : { providers: [] }).catch(() => ({ providers: [] })),
-      fetch('/api/novaris/db-status').then((r) => r.ok ? r.json() : { configured: false, ready: false }).catch(() => ({ configured: false, ready: false })),
+      fetch('/api/configured-providers').then((r) => r.ok ? r.json() as Promise<{ providers?: Provider[] }> : { providers: [] }).catch(() => ({ providers: [] })),
+      fetch('/api/novaris/db-status').then((r) => r.ok ? r.json() as Promise<DbStatus> : { configured: false, ready: false }).catch(() => ({ configured: false, ready: false })),
     ]).then(([providerData, dbData]) => {
       if (!active) return;
       setProviders(providerData.providers || []);
