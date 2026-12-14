@@ -216,9 +216,9 @@ export const ChatImpl = memo(
     }, [activeProviders, environmentProviders]);
 
     useEffect(() => {
-      if (!environmentProviders.includes('Google') || Cookies.get('selectedProvider')) return;
+      if (!environmentProviders.includes('Google')) return;
       const google = PROVIDER_LIST.find((item) => item.name === 'Google');
-      const firstModel = google?.staticModels?.[0];
+      const firstModel = google?.staticModels?.find((item) => item.name === 'gemini-3.5-flash') || google?.staticModels?.[0];
       if (google) {
         setProvider({ ...google, isEnvironmentReady: true } as ProviderInfo);
         setSecureCookie('selectedProvider', 'Google', { expires: 30 });
