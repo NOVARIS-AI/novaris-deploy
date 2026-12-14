@@ -49,3 +49,40 @@ The existing Builder and WebContainer workflow remains the core workspace. The p
 ## Upstream foundation and licensing
 
 Novaris Deploy is derived from [bolt.diy](https://github.com/stackblitz-labs/bolt.diy). See [LICENSE](LICENSE) and the upstream project's licensing and third-party service terms before distributing or operating the platform.
+
+## Cloudflare Worker + D1 setup
+
+This repository is configured for a Cloudflare Worker deployment through the existing Cloudflare Vite plugin and Wrangler entry point. Do **not** deploy it as a plain static Pages site with `build/client`: the app uses server-side React Router routes.
+
+1. Install dependencies with Node.js 22.12+ and pnpm 9.15.9+.
+2. Authenticate Wrangler with `pnpm exec wrangler login` (or provide Cloudflare credentials through your CI secret store).
+3. Create the D1 database once: `pnpm run d1:create`. Cloudflare prints a database ID.
+4. Add the returned ID to the root `wrangler.jsonc` under a `d1_databases` array:
+   
+   ```jsonc
+   "d1_databases": [
+     {
+       "binding": "NOVARIS_DB",
+       "database_name": "novaris-db",
+       "database_id": "PASTE_THE_REAL_DATABASE_ID_HERE"
+     }
+   ],
+   ```
+
+   Place this property at the top level beside `migrations_dir`. Do not leave the example text as the database ID.
+5. Apply the schema remotely: `pnpm run d1:migrate:remote`. For local development, use `pnpm run d1:migrate:local`.
+6. Deploy the Worker: `pnpm run deploy`.
+7. Verify the database binding at `/api/novaris/db-status`; it should return `configured: true` and `ready: true`.
+
+The migration in `migrations/0001_novaris_core.sql` creates the project, deployment, and deployment-event tables. The D1 database ID is intentionally not committed because it is specific to your Cloudflare account.
+
+### Runtime secrets
+
+Set provider keys as Worker secrets only when you intend to use those providers, for example:
+
+```bash
+pnpm exec wrangler secret put GOOGLE_GENERATIVE_AI_API_KEY
+pnpm exec wrangler secret put GROQ_API_KEY
+```
+
+Never commit API tokens, provider keys, or `.env.local`. Cloudflare account/deploy credentials belong in your deployment environment or CI secret store, not in client-visible variables.
