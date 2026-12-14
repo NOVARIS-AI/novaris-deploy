@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import { Header } from '~/components/header/Header';
 
@@ -12,6 +12,15 @@ export default function Account() {
   const [user, setUser] = useState<AuthUser | null>(null);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
+
+  useEffect(() => {
+    let active = true;
+    fetch('/api/auth/me', { credentials: 'same-origin' })
+      .then((response) => response.ok ? response.json() : { user: null })
+      .then((data) => { if (active && data.user) setUser(data.user); })
+      .catch(() => undefined);
+    return () => { active = false; };
+  }, []);
 
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
