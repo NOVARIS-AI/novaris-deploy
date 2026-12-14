@@ -31,6 +31,7 @@ export default [
   { file: 'routes/api.auth.verify-request.ts', path: '/api/auth/verify-request' },
   { file: 'routes/api.auth.reset-request.ts', path: '/api/auth/reset-request' },
   { file: 'routes/api.auth.reset.ts', path: '/api/auth/reset' },
+  { file: 'routes/api.projects.ts', path: '/api/projects' },
   { file: 'routes/api.bug-report.ts', path: '/api/bug-report' },
   { file: 'routes/api.chat.ts', path: '/api/chat' },
   { file: 'routes/api.check-env-key.ts', path: '/api/check-env-key' },
