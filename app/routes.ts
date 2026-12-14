@@ -22,6 +22,7 @@ export default [
   { file: 'routes/well-known.chrome-devtools.ts', path: '/.well-known/appspecific/com.chrome.devtools.json' },
   { file: 'routes/webcontainer.connect.$id.tsx', path: '/webcontainer/connect/:id' },
   { file: 'routes/webcontainer.preview.$id.tsx', path: '/webcontainer/preview/:id' },
+  { file: 'routes/account.tsx', path: '/account' },
   { file: 'routes/api.auth.register.ts', path: '/api/auth/register' },
   { file: 'routes/api.auth.login.ts', path: '/api/auth/login' },
   { file: 'routes/api.auth.me.ts', path: '/api/auth/me' },
