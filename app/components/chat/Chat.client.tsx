@@ -199,8 +199,9 @@ export const ChatImpl = memo(
       let active = true;
       fetch('/api/configured-providers')
         .then((response) => (response.ok ? response.json() : { providers: [] }))
-        .then((data: { providers?: Array<{ name: string; isConfigured: boolean }> }) => {
-          if (active) setEnvironmentProviders((data.providers || []).filter((item) => item.isConfigured).map((item) => item.name));
+        .then((data: unknown) => {
+          const result = data as { providers?: Array<{ name: string; isConfigured: boolean }> };
+          if (active) setEnvironmentProviders((result.providers || []).filter((item) => item.isConfigured).map((item) => item.name));
         })
         .catch((error) => console.error('Could not detect server-configured providers:', error));
       return () => { active = false; };
