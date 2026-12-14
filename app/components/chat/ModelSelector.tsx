@@ -307,7 +307,7 @@ export const ModelSelector = ({
                   }
                 />
               )}
-              {provider?.name || 'Select provider'}
+              {provider?.name === 'Google' && (provider as any).isEnvironmentReady ? 'Gemini (Ready)' : provider?.name || 'Select provider'}
             </div>
             <div
               className={classNames(
@@ -431,7 +431,7 @@ export const ModelSelector = ({
                           )}
                         />
                       )}
-                      <span>{highlightText(providerOption.name, providerMenu.debouncedQuery)}</span>
+                      <span>{highlightText(providerOption.name === 'Google' && (providerOption as any).isEnvironmentReady ? 'Gemini (Ready)' : providerOption.name, providerMenu.debouncedQuery)}</span>
                     </div>
                   </div>
                 ))
