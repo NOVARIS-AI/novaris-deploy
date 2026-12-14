@@ -12,6 +12,10 @@
   },
   "scripts": {
     "deploy": "pnpm run build && wrangler deploy",
+    "d1:create": "wrangler d1 create novaris-db",
+    "d1:migrate:local": "wrangler d1 migrations apply novaris-db --local",
+    "d1:migrate:remote": "wrangler d1 migrations apply novaris-db --remote",
+    "d1:info": "wrangler d1 info novaris-db",
     "build": "react-router build",
     "dev": "node pre-start.cjs  && react-router dev --host ::",
     "test": "vitest --run",
