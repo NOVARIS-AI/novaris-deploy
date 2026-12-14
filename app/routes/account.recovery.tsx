@@ -14,7 +14,7 @@ export default function AccountRecovery() {
     setBusy(true); setMessage('');
     try {
       const response = await fetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-      const data = await response.json();
+      const data = await response.json() as { message?: string; error?: string };
       setMessage(data.message || data.error || 'Request completed.');
     } catch { setMessage('Could not reach Novaris ID. Try again.'); }
     finally { setBusy(false); }
