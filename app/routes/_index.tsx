@@ -7,11 +7,11 @@ import { FirstRunOnboarding } from '~/components/onboarding/FirstRunOnboarding';
 import BackgroundRays from '~/components/ui/BackgroundRays';
 
 export const meta: MetaFunction = () => {
-  return [{ title: 'Bolt' }, { name: 'description', content: 'Build web apps or edit an existing project with Bolt.' }];
+  return [{ title: 'Novaris Deploy' }, { name: 'description', content: 'Novaris Deploy — an AI-powered software development and deployment workspace.' }];
 };
 
 /**
- * Landing page component for Bolt
+ * Landing page component for Novaris Deploy
  * Note: Settings functionality should ONLY be accessed through the sidebar menu.
  * Do not add settings button/panel to this landing page as it was intentionally removed
  * to keep the UI clean and consistent with the design system.
