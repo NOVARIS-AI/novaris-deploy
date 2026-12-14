@@ -14,6 +14,23 @@ export default function Account() {
   const [message, setMessage] = useState('');
 
   useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const oauthError = params.get('oauth_error');
+    if (!oauthError) return;
+    const messages: Record<string, string> = {
+      provider_not_configured: 'This sign-in provider is not configured yet. Add its OAuth credentials in Cloudflare.',
+      verified_email_required: 'Your provider must supply a verified email address.',
+      state_mismatch: 'The sign-in request expired or could not be verified. Please try again.',
+      authorization_denied: 'Sign-in was cancelled.',
+      database_unavailable: 'NOVARIS ID is temporarily unavailable.',
+      token_exchange_failed: 'The provider could not complete sign-in. Please try again.',
+      oauth_failed: 'Social sign-in failed. Please try again.',
+    };
+    setMessage(messages[oauthError] || 'Social sign-in could not be completed.');
+    window.history.replaceState({}, '', '/account');
+  }, []);
+
+  useEffect(() => {
     let active = true;
     fetch('/api/auth/me', { credentials: 'same-origin' })
       .then((response) => response.ok ? response.json() : { user: null })
@@ -91,7 +108,7 @@ export default function Account() {
                   <img src="/icons/Google.svg" alt="" className="h-5 w-5" /> Continue with Google
                 </a>
                 <a href="/api/auth/oauth/github" className="flex w-full items-center justify-center gap-3 rounded-lg border border-white/15 bg-white/[.04] px-4 py-3 text-sm font-semibold text-white transition hover:bg-white/[.08]">
-                  <img src="/icons/GitHub.svg" alt="" className="h-5 w-5" /> Continue with GitHub
+                  <span aria-hidden="true" className="flex h-5 w-5 items-center justify-center rounded bg-white text-[10px] font-bold text-black">GH</span> Continue with GitHub
                 </a>
                 <div className="flex items-center gap-3 py-1 text-[11px] uppercase tracking-wider text-zinc-500"><span className="h-px flex-1 bg-white/10" />or use email<span className="h-px flex-1 bg-white/10" /></div>
               </div>
