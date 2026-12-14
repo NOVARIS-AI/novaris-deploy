@@ -33,8 +33,15 @@ export default function Account() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, password, displayName }),
       });
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.error || 'Authentication failed.');
+      const responseText = await response.text();
+      let data: { user?: AuthUser; message?: string; error?: string };
+      try {
+        data = JSON.parse(responseText) as { user?: AuthUser; message?: string; error?: string };
+      } catch {
+        const detail = responseText.trim().slice(0, 240);
+        throw new Error(detail || `Server returned a non-JSON response (HTTP ${response.status}).`);
+      }
+      if (!response.ok) throw new Error(data.error || `Authentication failed (HTTP ${response.status}).`);
       setUser(data.user);
       setMessage(data.message || 'You are signed in to Novaris ID.');
       setPassword('');
