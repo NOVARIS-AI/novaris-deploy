@@ -5,6 +5,13 @@
   "compatibility_date": "2026-10-01",
   "compatibility_flags": ["nodejs_compat"],
   "migrations_dir": "migrations",
+  "d1_databases": [
+    {
+      "binding": "NOVARIS_DB",
+      "database_name": "novaris-db",
+      "database_id": "ecc0887b-eda5-43f7-a621-b24e71532723"
+    }
+  ],
   "previews": {},
   "observability": {
     "enabled": true
