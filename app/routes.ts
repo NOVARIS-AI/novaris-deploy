@@ -28,6 +28,8 @@ export default [
   { file: 'routes/api.auth.login.ts', path: '/api/auth/login' },
   { file: 'routes/api.auth.me.ts', path: '/api/auth/me' },
   { file: 'routes/api.auth.logout.ts', path: '/api/auth/logout' },
+  { file: 'routes/api.auth.oauth.$provider.ts', path: '/api/auth/oauth/:provider' },
+  { file: 'routes/api.auth.oauth.$provider.callback.ts', path: '/api/auth/oauth/:provider/callback' },
   { file: 'routes/api.auth.verify.ts', path: '/api/auth/verify' },
   { file: 'routes/api.auth.verify-request.ts', path: '/api/auth/verify-request' },
   { file: 'routes/api.auth.reset-request.ts', path: '/api/auth/reset-request' },
