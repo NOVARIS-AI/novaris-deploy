@@ -15,31 +15,28 @@ export function Header() {
   const { component: Transcript, failed: transcriptFailed } = useStore(transcriptModule);
 
   return (
-    <header
-      className={classNames('flex items-center px-4 border-b h-[var(--header-height)]', {
-        'border-transparent': !chat.started,
-        'border-bolt-elements-borderColor': chat.started,
-      })}
-    >
-      <div className="flex items-center gap-2 z-logo text-bolt-elements-textPrimary cursor-pointer">
-        <div className="i-ph:sidebar-simple-duotone text-xl" />
-        <a href="/" className="text-2xl font-semibold text-accent flex items-center">
-          <span className="flex items-center gap-2.5">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent text-white text-sm font-bold shadow-sm">N</span>
-            <span className="flex items-baseline gap-1.5">
-              <span className="text-lg font-bold tracking-tight">Novaris</span>
-              <span className="text-lg font-medium tracking-tight opacity-75">Deploy</span>
-            </span>
+    <header className="relative z-30 flex min-h-14 w-full min-w-0 flex-wrap items-center gap-2 border-b border-white/10 bg-[#09090b]/95 px-3 py-2 text-zinc-100 backdrop-blur-xl sm:px-5">
+      <div className="flex min-w-0 items-center gap-2.5">
+        <a href="/" className="flex shrink-0 items-center gap-2.5" aria-label="Novaris Deploy home">
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-violet-500 to-indigo-600 text-sm font-bold text-white shadow-lg shadow-violet-950/40">N</span>
+          <span className="flex items-baseline gap-1.5 whitespace-nowrap">
+            <span className="text-base font-bold tracking-tight text-white sm:text-lg">Novaris</span>
+            <span className="text-base font-medium tracking-tight text-zinc-400 sm:text-lg">Deploy</span>
           </span>
         </a>
       </div>
-      <nav className="ml-auto flex items-center gap-2 pr-2 text-sm">
-        <a href="/dashboard" className="rounded-md px-3 py-2 text-bolt-elements-textSecondary transition-colors hover:bg-bolt-elements-background-depth-2 hover:text-accent-500">Console</a>
-        <a href="/templates" className="hidden rounded-md px-3 py-2 text-bolt-elements-textSecondary transition-colors hover:bg-bolt-elements-background-depth-2 hover:text-accent-500 sm:inline-flex">Templates</a>
+      <nav aria-label="Main navigation" className="order-3 flex w-full min-w-0 items-center gap-1 overflow-x-auto pb-0.5 text-xs sm:order-none sm:ml-auto sm:w-auto sm:pb-0 sm:text-sm">
+        <a href="/" className="shrink-0 rounded-lg px-3 py-2 text-zinc-300 transition hover:bg-white/[0.07] hover:text-white">Workspace</a>
+        <a href="/dashboard" className="shrink-0 rounded-lg px-3 py-2 text-zinc-300 transition hover:bg-white/[0.07] hover:text-white">Dashboard</a>
+        <a href="/templates" className="shrink-0 rounded-lg px-3 py-2 text-zinc-300 transition hover:bg-white/[0.07] hover:text-white">Templates</a>
+        <a href="/deployments" className="shrink-0 rounded-lg px-3 py-2 text-zinc-300 transition hover:bg-white/[0.07] hover:text-white">Deployments</a>
       </nav>
-      {chat.started && ( // Display ChatDescription and HeaderActionButtons only when the chat has started.
+      <a href="/deployments" className="ml-auto inline-flex shrink-0 items-center gap-2 rounded-lg bg-violet-600 px-3 py-2 text-xs font-semibold text-white shadow-lg shadow-violet-950/30 transition hover:bg-violet-500 sm:ml-2 sm:px-4 sm:text-sm">
+        <span className="i-ph:rocket-launch" /> Publish
+      </a>
+      {chat.started && (
         <>
-          <span className="flex-1 px-4 truncate text-center text-bolt-elements-textPrimary">
+          <span className="hidden min-w-0 flex-1 truncate px-2 text-center text-sm text-zinc-300 lg:block">
             <ClientOnly>{() => <ChatDescription />}</ClientOnly>
           </span>
           {(Transcript || transcriptFailed) && (
