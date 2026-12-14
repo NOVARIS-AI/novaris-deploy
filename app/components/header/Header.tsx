@@ -33,6 +33,10 @@ export function Header() {
           </span>
         </a>
       </div>
+      <nav className="ml-auto flex items-center gap-2 pr-2 text-sm">
+        <a href="/dashboard" className="rounded-md px-3 py-2 text-bolt-elements-textSecondary transition-colors hover:bg-bolt-elements-background-depth-2 hover:text-accent-500">Console</a>
+        <a href="/templates" className="hidden rounded-md px-3 py-2 text-bolt-elements-textSecondary transition-colors hover:bg-bolt-elements-background-depth-2 hover:text-accent-500 sm:inline-flex">Templates</a>
+      </nav>
       {chat.started && ( // Display ChatDescription and HeaderActionButtons only when the chat has started.
         <>
           <span className="flex-1 px-4 truncate text-center text-bolt-elements-textPrimary">
