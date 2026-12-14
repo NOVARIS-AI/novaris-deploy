@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
+import { Header } from '~/components/header/Header';
 
 type Provider = { name: string; isConfigured: boolean; configMethod: string };
 type DbStatus = { configured: boolean; ready: boolean };
@@ -33,7 +34,7 @@ export default function Dashboard() {
   const configuredCount = providers.filter((provider) => provider.isConfigured).length;
 
   return (
-    <main className="min-h-full overflow-y-auto bg-bolt-elements-background-depth-1 text-bolt-elements-textPrimary">
+    <><Header /><main className="min-h-full overflow-y-auto bg-bolt-elements-background-depth-1 text-bolt-elements-textPrimary">
       <div className="mx-auto w-full max-w-6xl px-5 py-8 md:px-8 md:py-12">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
@@ -80,6 +81,6 @@ export default function Dashboard() {
         </section>
         <p className="mt-8 text-xs text-bolt-elements-textTertiary">Novaris Deploy is built on the Bolt.diy project runtime. Projects currently run in the browser WebContainer; the Cloudflare Worker serves the platform APIs.</p>
       </div>
-    </main>
+    </main></>
   );
 }
