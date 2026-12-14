@@ -32,6 +32,7 @@ export function Header() {
           { href: '/dashboard', label: 'Dashboard' },
           { href: '/templates', label: 'Templates' },
           { href: '/deployments', label: 'Deployments' },
+          { href: '/account', label: 'Account' },
         ].map((item) => {
           const active = location.pathname === item.href || (item.href !== '/' && location.pathname.startsWith(item.href));
           return (
