@@ -29,6 +29,26 @@ export const loader: LoaderFunction = async ({ context }) => {
       if (providerInstance) {
         const config = providerInstance.config;
 
+        // Explicitly detect the server-side Gemini key in both Workers and Node runtimes.
+        // Only expose readiness metadata; never return the secret value.
+        if (providerName === 'Google') {
+          const env = context?.cloudflare?.env as Record<string, unknown> | undefined;
+          const googleKey =
+            env?.GOOGLE_GENERATIVE_AI_API_KEY ||
+            process.env.GOOGLE_GENERATIVE_AI_API_KEY ||
+            llmManager.env.GOOGLE_GENERATIVE_AI_API_KEY;
+
+          if (
+            typeof googleKey === 'string' &&
+            googleKey.trim().length > 10 &&
+            !googleKey.includes('your_') &&
+            !googleKey.includes('_here')
+          ) {
+            isConfigured = true;
+            configMethod = 'environment';
+          }
+        }
+
         /*
          * Check if required environment variables are set
          * For providers with baseUrlKey (Ollama, LMStudio, OpenAILike)
