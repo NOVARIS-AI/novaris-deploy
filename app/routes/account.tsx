@@ -86,6 +86,15 @@ export default function Account() {
                 <button type="button" onClick={() => { setMode('login'); setMessage(''); }} className={`rounded-md px-3 py-2 text-sm font-medium ${mode === 'login' ? 'bg-white/10 text-white' : 'text-zinc-400'}`}>Sign in</button>
                 <button type="button" onClick={() => { setMode('register'); setMessage(''); }} className={`rounded-md px-3 py-2 text-sm font-medium ${mode === 'register' ? 'bg-white/10 text-white' : 'text-zinc-400'}`}>Create account</button>
               </div>
+              <div className="mb-5 space-y-2">
+                <a href="/api/auth/oauth/google" className="flex w-full items-center justify-center gap-3 rounded-lg border border-white/15 bg-white/[.04] px-4 py-3 text-sm font-semibold text-white transition hover:bg-white/[.08]">
+                  <img src="/icons/Google.svg" alt="" className="h-5 w-5" /> Continue with Google
+                </a>
+                <a href="/api/auth/oauth/github" className="flex w-full items-center justify-center gap-3 rounded-lg border border-white/15 bg-white/[.04] px-4 py-3 text-sm font-semibold text-white transition hover:bg-white/[.08]">
+                  <img src="/icons/GitHub.svg" alt="" className="h-5 w-5" /> Continue with GitHub
+                </a>
+                <div className="flex items-center gap-3 py-1 text-[11px] uppercase tracking-wider text-zinc-500"><span className="h-px flex-1 bg-white/10" />or use email<span className="h-px flex-1 bg-white/10" /></div>
+              </div>
               <form onSubmit={submit} className="space-y-4">
                 {mode === 'register' && <label className="block text-sm text-zinc-300">Display name<input value={displayName} onChange={(event) => setDisplayName(event.target.value)} maxLength={80} autoComplete="name" className="mt-1.5 w-full rounded-lg border border-white/10 bg-black/30 px-3 py-3 text-white outline-none focus:border-violet-400" placeholder="Your name" /></label>}
                 <label className="block text-sm text-zinc-300">Email address<input type="email" required value={email} onChange={(event) => setEmail(event.target.value)} autoComplete="email" className="mt-1.5 w-full rounded-lg border border-white/10 bg-black/30 px-3 py-3 text-white outline-none focus:border-violet-400" placeholder="you@example.com" /></label>
