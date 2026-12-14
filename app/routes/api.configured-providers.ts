@@ -1,7 +1,7 @@
 import type { LoaderFunction } from 'react-router';
 
 import { LLMManager } from '~/lib/modules/llm/manager';
-import { LOCAL_PROVIDERS } from '~/lib/stores/settings';
+import { PROVIDER_LIST } from '~/utils/constants';
 
 interface ConfiguredProvider {
   name: string;
@@ -19,7 +19,7 @@ export const loader: LoaderFunction = async ({ context }) => {
     const configuredProviders: ConfiguredProvider[] = [];
 
     // Check each local provider for environment configuration
-    for (const providerName of LOCAL_PROVIDERS) {
+    for (const providerName of PROVIDER_LIST.map((provider) => provider.name)) {
       const providerInstance = llmManager.getProvider(providerName);
 
       let isConfigured = false;
@@ -85,6 +85,7 @@ export const loader: LoaderFunction = async ({ context }) => {
 
       configuredProviders.push({
         name: providerName,
+        displayName: providerName === 'Google' ? 'Gemini' : providerName,
         isConfigured,
         configMethod,
       });
@@ -98,8 +99,9 @@ export const loader: LoaderFunction = async ({ context }) => {
 
     // Return default state on error
     return Response.json({
-      providers: LOCAL_PROVIDERS.map((name) => ({
-        name,
+      providers: PROVIDER_LIST.map((provider) => ({
+        name: provider.name,
+        displayName: provider.name === 'Google' ? 'Gemini' : provider.name,
         isConfigured: false,
         configMethod: 'none' as const,
       })),
