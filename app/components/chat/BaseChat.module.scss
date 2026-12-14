@@ -45,3 +45,27 @@
   fill: url(#shine-gradient);
   mix-blend-mode: overlay;
 }
+
+
+/* Novaris studio responsive layout */
+.BaseChat {
+  min-width: 0;
+  min-height: 0;
+
+  .Chat {
+    min-width: 0;
+    min-height: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .BaseChat {
+    overflow: hidden;
+
+    .Chat {
+      width: 100%;
+      max-width: 100%;
+      flex: 1 1 auto;
+    }
+  }
+}
