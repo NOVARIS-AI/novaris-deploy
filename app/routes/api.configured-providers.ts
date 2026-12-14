@@ -5,6 +5,7 @@ import { PROVIDER_LIST } from '~/utils/constants';
 
 interface ConfiguredProvider {
   name: string;
+  displayName?: string;
   isConfigured: boolean;
   configMethod: 'environment' | 'none';
 }
