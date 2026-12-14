@@ -108,3 +108,38 @@ html[data-animated-transitions='false'] *::after {
     scrollbar-color: var(--modern-scrollbar-thumb-backgroundHover) transparent;
   }
 }
+
+
+/* Novaris Deploy studio shell: keep editor and chat usable on narrow screens. */
+html, body {
+  min-width: 320px;
+  overflow-x: hidden;
+}
+
+#intro {
+  width: 100%;
+  min-width: 0;
+}
+
+@media (max-width: 767px) {
+  .BaseChat,
+  .BaseChat .Chat {
+    min-width: 0 !important;
+    max-width: 100vw;
+  }
+
+  .BaseChat textarea {
+    max-width: 100%;
+    font-size: 16px;
+  }
+
+  [data-panel-group],
+  [data-panel] {
+    min-width: 0 !important;
+  }
+
+  .BaseChat button,
+  .BaseChat a {
+    max-width: 100%;
+  }
+}
