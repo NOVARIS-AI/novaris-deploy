@@ -32,7 +32,7 @@ export const loader: LoaderFunction = async ({ context }) => {
         // Explicitly detect the server-side Gemini key in both Workers and Node runtimes.
         // Only expose readiness metadata; never return the secret value.
         if (providerName === 'Google') {
-          const env = context?.cloudflare?.env as Record<string, unknown> | undefined;
+          const env = context?.cloudflare?.env as unknown as Record<string, unknown> | undefined;
           const googleKey =
             env?.GOOGLE_GENERATIVE_AI_API_KEY ||
             process.env.GOOGLE_GENERATIVE_AI_API_KEY ||
@@ -55,7 +55,7 @@ export const loader: LoaderFunction = async ({ context }) => {
          */
         if (config.baseUrlKey) {
           const baseUrlEnvVar = config.baseUrlKey;
-          const cloudflareEnv = (context?.cloudflare?.env as Record<string, any>)?.[baseUrlEnvVar];
+          const cloudflareEnv = (context?.cloudflare?.env as unknown as Record<string, any>)?.[baseUrlEnvVar];
           const processEnv = process.env[baseUrlEnvVar];
           const managerEnv = llmManager.env[baseUrlEnvVar];
 
