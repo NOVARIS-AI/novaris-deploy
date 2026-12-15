@@ -1523,3 +1523,29 @@
     gap: 12px;
   }
 }
+
+
+/* Keep the workspace visible before the first prompt. On phones, reserve
+   the upper portion for chat and the lower portion for the live workspace. */
+@media (max-width: 1023px) {
+  .novaris-workbench > div {
+    top: 46% !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+  }
+
+  .novaris-workbench-frame {
+    border-radius: 12px 12px 0 0;
+  }
+
+  .novaris-workbench-toolbar {
+    min-height: 44px;
+    overflow-x: auto;
+  }
+
+  .novaris-workbench-toolbar > * {
+    flex-shrink: 0;
+  }
+}
+
