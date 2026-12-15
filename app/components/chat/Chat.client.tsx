@@ -208,15 +208,17 @@ export const ChatImpl = memo(
     }, []);
 
     const availableProviders = useMemo(() => {
+      // NOVARIS Deploy intentionally exposes only its supported first-party
+      // server providers. Keep manual-key support for these two providers.
+      const supportedNames = new Set(['Google', 'Groq']);
       const configured = environmentProviders
+        .filter((name) => supportedNames.has(name))
         .map((name) => PROVIDER_LIST.find((item) => item.name === name))
         .filter((item): item is (typeof PROVIDER_LIST)[number] => Boolean(item))
         .map((item) => ({ ...item, isEnvironmentReady: true }) as ProviderInfo);
       const configuredNames = new Set(configured.map((item) => item.name));
-      return [
-        ...activeProviders.filter((item) => !configuredNames.has(item.name)),
-        ...configured,
-      ];
+      const manual = activeProviders.filter((item) => supportedNames.has(item.name) && !configuredNames.has(item.name));
+      return [...manual, ...configured];
     }, [activeProviders, environmentProviders]);
 
     useEffect(() => {
