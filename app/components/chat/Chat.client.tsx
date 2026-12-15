@@ -201,30 +201,47 @@ export const ChatImpl = memo(
         .then((response) => (response.ok ? response.json() : { providers: [] }))
         .then((data: unknown) => {
           const result = data as { providers?: Array<{ name: string; isConfigured: boolean }> };
-          if (active) setEnvironmentProviders((result.providers || []).filter((item) => item.isConfigured).map((item) => item.name));
+
+          if (active) {
+            setEnvironmentProviders(
+              (result.providers || []).filter((item) => item.isConfigured).map((item) => item.name),
+            );
+          }
         })
         .catch((error) => console.error('Could not detect server-configured providers:', error));
-      return () => { active = false; };
+
+      return () => {
+        active = false;
+      };
     }, []);
 
     const availableProviders = useMemo(() => {
-      // NOVARIS Deploy intentionally exposes only its supported first-party
-      // server providers. Keep manual-key support for these two providers.
+      /*
+       * NOVARIS Deploy intentionally exposes only its supported first-party
+       * server providers. Keep manual-key support for these two providers.
+       */
       const supportedNames = new Set(['Google', 'Groq']);
+
       const configured = environmentProviders
         .filter((name) => supportedNames.has(name))
         .map((name) => PROVIDER_LIST.find((item) => item.name === name))
         .filter((item): item is (typeof PROVIDER_LIST)[number] => Boolean(item))
         .map((item) => ({ ...item, isEnvironmentReady: true }) as ProviderInfo);
+
       const configuredNames = new Set(configured.map((item) => item.name));
       const manual = activeProviders.filter((item) => supportedNames.has(item.name) && !configuredNames.has(item.name));
+
       return [...manual, ...configured];
     }, [activeProviders, environmentProviders]);
 
     useEffect(() => {
-      if (environmentProviders.length === 0) return;
+      if (environmentProviders.length === 0) {
+        return;
+      }
+
       const savedProvider = Cookies.get('selectedProvider');
       const hasSavedConfiguredProvider = Boolean(savedProvider && environmentProviders.includes(savedProvider));
+
       const preferredName = hasSavedConfiguredProvider
         ? savedProvider!
         : environmentProviders.includes('Google')
@@ -232,13 +249,20 @@ export const ChatImpl = memo(
           : environmentProviders.includes('Groq')
             ? 'Groq'
             : environmentProviders[0];
+
       const preferred = PROVIDER_LIST.find((item) => item.name === preferredName);
-      if (!preferred) return;
-      const firstModel = preferred.staticModels?.find((item) =>
-        preferred.name === 'Google' ? item.name === 'gemini-3.5-flash' : item.name === 'llama-3.3-70b-versatile',
-      ) || preferred.staticModels?.[0];
+
+      if (!preferred) {
+        return;
+      }
+
+      const firstModel =
+        preferred.staticModels?.find((item) =>
+          preferred.name === 'Google' ? item.name === 'gemini-3.5-flash' : item.name === 'llama-3.3-70b-versatile',
+        ) || preferred.staticModels?.[0];
       setProvider({ ...preferred, isEnvironmentReady: true } as ProviderInfo);
       setSecureCookie('selectedProvider', preferred.name, { expires: 30 });
+
       if (firstModel && !hasSavedConfiguredProvider) {
         setModel(firstModel.name);
         setSecureCookie('selectedModel', firstModel.name, { expires: 30 });
@@ -515,10 +539,12 @@ export const ChatImpl = memo(
       if (researchMode) {
         pendingResearchPromptRef.current = prompt;
         setChatMode('build');
+
         if (!agentMode) {
           setAgentMode(true);
           setSecureCookie('agentMode', 'true', { expires: 30 });
         }
+
         return;
       }
 

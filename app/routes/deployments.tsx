@@ -26,6 +26,7 @@ export default function Deployments() {
     GitHub: 'checking',
     Netlify: 'checking',
   });
+
   const [cloudStatus, setCloudStatus] = useState<IntegrationStatus>('checking');
 
   useEffect(() => {
@@ -34,32 +35,43 @@ export default function Deployments() {
       ...integrations.map(async (integration) => {
         try {
           const response = await fetch(integration.endpoint, { credentials: 'same-origin' });
-          return [integration.name, response.ok ? 'connected' : response.status === 401 ? 'needs-setup' : 'unavailable'] as const;
+          return [
+            integration.name,
+            response.ok ? 'connected' : response.status === 401 ? 'needs-setup' : 'unavailable',
+          ] as const;
         } catch {
           return [integration.name, 'unavailable'] as const;
         }
       }),
       fetch('/api/health')
-        .then((response) => response.ok ? 'connected' as const : 'unavailable' as const)
+        .then((response) => (response.ok ? ('connected' as const) : ('unavailable' as const)))
         .catch(() => 'unavailable' as const),
     ]).then((results) => {
-      if (!active) return;
+      if (!active) {
+        return;
+      }
+
       const next: Record<string, IntegrationStatus> = {};
+
       for (const result of results.slice(0, integrations.length)) {
         next[result[0]] = result[1] as IntegrationStatus;
       }
       setStatuses(next);
       setCloudStatus(results[results.length - 1] as IntegrationStatus);
     });
-    return () => { active = false; };
+
+    return () => {
+      active = false;
+    };
   }, []);
 
-  const label = (status: IntegrationStatus) => ({
-    checking: 'Checking…',
-    connected: 'Connected',
-    'needs-setup': 'Needs setup',
-    unavailable: 'Status unavailable',
-  })[status];
+  const label = (status: IntegrationStatus) =>
+    ({
+      checking: 'Checking…',
+      connected: 'Connected',
+      'needs-setup': 'Needs setup',
+      unavailable: 'Status unavailable',
+    })[status];
 
   return (
     <div className="novaris-app-shell">
@@ -71,7 +83,9 @@ export default function Deployments() {
             <h1>Deployment center</h1>
             <p>Review your connected services and the current state of NOVARIS hosting.</p>
           </div>
-          <Link to="/" viewTransition className="novaris-primary-button"><span className="i-ph:arrow-left" /> Back to workspace</Link>
+          <Link to="/" viewTransition className="novaris-primary-button">
+            <span className="i-ph:arrow-left" /> Back to workspace
+          </Link>
         </div>
         <section className="novaris-deploy-grid">
           {integrations.map((integration) => {
@@ -79,16 +93,25 @@ export default function Deployments() {
             return (
               <article key={integration.name} className="novaris-deploy-card">
                 <div className="novaris-deploy-card-top">
-                  <span className="novaris-deploy-icon"><span className={integration.icon} /></span>
+                  <span className="novaris-deploy-icon">
+                    <span className={integration.icon} />
+                  </span>
                   <span className="novaris-template-tag">{integration.kind}</span>
                 </div>
                 <h2>{integration.name}</h2>
                 <p>{integration.detail}</p>
-                <div className="novaris-deploy-state"><span className="i-ph:activity" />{label(status)}</div>
-                <div className="novaris-deploy-setup">
-                  {status === 'connected' ? 'The account endpoint responded successfully.' : 'Open settings to review the integration credentials and permissions.'}
+                <div className="novaris-deploy-state">
+                  <span className="i-ph:activity" />
+                  {label(status)}
                 </div>
-                <Link to="/settings" viewTransition className="novaris-card-link">Manage connection <span className="i-ph:arrow-up-right" /></Link>
+                <div className="novaris-deploy-setup">
+                  {status === 'connected'
+                    ? 'The account endpoint responded successfully.'
+                    : 'Open settings to review the integration credentials and permissions.'}
+                </div>
+                <Link to="/settings" viewTransition className="novaris-card-link">
+                  Manage connection <span className="i-ph:arrow-up-right" />
+                </Link>
               </article>
             );
           })}
@@ -97,17 +120,29 @@ export default function Deployments() {
           <span className="i-ph:cloud" />
           <div>
             <h2>Cloudflare platform runtime</h2>
-            <p>NOVARIS Deploy itself is served through Cloudflare. The platform health endpoint is {label(cloudStatus).toLowerCase()}. Direct deployment of each user's generated project to Cloudflare Pages still needs its own publishing adapter, so we won't mark that feature as ready yet.</p>
+            <p>
+              NOVARIS Deploy itself is served through Cloudflare. The platform health endpoint is{' '}
+              {label(cloudStatus).toLowerCase()}. Direct deployment of each user's generated project to Cloudflare Pages
+              still needs its own publishing adapter, so we won't mark that feature as ready yet.
+            </p>
           </div>
-          <span className={cloudStatus === 'connected' ? 'novaris-status ready' : 'novaris-status'}>{label(cloudStatus)}</span>
+          <span className={cloudStatus === 'connected' ? 'novaris-status ready' : 'novaris-status'}>
+            {label(cloudStatus)}
+          </span>
         </section>
         <section className="novaris-cloudflare-note">
           <span className="i-ph:git-branch" />
           <div>
             <h2>GitLab and additional destinations</h2>
-            <p>GitLab project APIs remain in the codebase. We will expose their connection state here after adding a reliable account-level health check. Other hosting destinations are intentionally not advertised as ready until their end-to-end publishing flow is verified.</p>
+            <p>
+              GitLab project APIs remain in the codebase. We will expose their connection state here after adding a
+              reliable account-level health check. Other hosting destinations are intentionally not advertised as ready
+              until their end-to-end publishing flow is verified.
+            </p>
           </div>
-          <Link to="/settings" viewTransition className="novaris-card-link">Open integrations <span className="i-ph:arrow-up-right" /></Link>
+          <Link to="/settings" viewTransition className="novaris-card-link">
+            Open integrations <span className="i-ph:arrow-up-right" />
+          </Link>
         </section>
       </main>
     </div>

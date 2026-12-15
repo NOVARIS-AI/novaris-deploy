@@ -230,7 +230,6 @@ export const ChatBox: React.FC<ChatBoxProps> = (props) => {
                 apiKeys={props.apiKeys}
                 modelLoading={props.isModelLoading}
               />
-
             </div>
           )}
         </ClientOnly>

@@ -3,6 +3,7 @@ import type { LoaderFunctionArgs } from 'react-router';
 export async function loader({ context }: LoaderFunctionArgs) {
   const env = (context as any)?.cloudflare?.env;
   const db = env?.NOVARIS_DB;
+
   if (!db) {
     return Response.json({ configured: false, ready: false });
   }

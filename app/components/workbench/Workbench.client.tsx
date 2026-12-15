@@ -448,7 +448,9 @@ export const Workbench = memo(
                       }
                     }}
                   />
-                  <div className="novaris-view-switcher"><Slider selected={selectedView} options={sliderOptions} setSelected={setSelectedView} /></div>
+                  <div className="novaris-view-switcher">
+                    <Slider selected={selectedView} options={sliderOptions} setSelected={setSelectedView} />
+                  </div>
                   <div className="ml-auto" />
                   {selectedView === 'code' && (
                     <div className="flex overflow-y-auto">

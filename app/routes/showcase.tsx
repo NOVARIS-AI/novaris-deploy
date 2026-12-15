@@ -69,7 +69,8 @@ const sourceReferences = [
     license: 'MIT',
     focus: 'Website recreation workflow and chat-driven React generation.',
     url: 'https://github.com/firecrawl/open-lovable',
-    action: 'Study site-to-app analysis and generation flow; keep external crawling behind a safe, permission-aware feature.',
+    action:
+      'Study site-to-app analysis and generation flow; keep external crawling behind a safe, permission-aware feature.',
   },
   {
     name: 'Onlook',
@@ -140,12 +141,12 @@ const capabilityTracks = [
 
 function researchPrompt(title: string, detail: string, source: string) {
   return [
-    "NOVARIS_RESEARCH_TASK: Implement a research-backed improvement in my current NOVARIS project.",
+    'NOVARIS_RESEARCH_TASK: Implement a research-backed improvement in my current NOVARIS project.',
     `Reference: ${title}`,
     `What to study: ${detail}`,
     `Source: ${source}`,
-    "Inspect the current project first, research the supplied public source with available web tools, compare what already exists, verify license and security constraints, then implement the smallest useful NOVARIS-native improvement. Preserve working modules, avoid copying branding or proprietary assets, and run relevant checks. If source access or verification is unavailable, state that clearly and do not fabricate findings.",
-  ].join("\n\n");
+    'Inspect the current project first, research the supplied public source with available web tools, compare what already exists, verify license and security constraints, then implement the smallest useful NOVARIS-native improvement. Preserve working modules, avoid copying branding or proprietary assets, and run relevant checks. If source access or verification is unavailable, state that clearly and do not fabricate findings.',
+  ].join('\n\n');
 }
 
 export default function Showcase() {
@@ -157,7 +158,10 @@ export default function Showcase() {
           <div>
             <span className="novaris-eyebrow">WHAT YOU CAN BUILD</span>
             <h1>Ideas, meet real products.</h1>
-            <p>Explore product patterns and open-source engineering references. Send a reference into the NOVARIS builder to research it or turn its ideas into an original NOVARIS feature.</p>
+            <p>
+              Explore product patterns and open-source engineering references. Send a reference into the NOVARIS builder
+              to research it or turn its ideas into an original NOVARIS feature.
+            </p>
           </div>
           <Link to="/" viewTransition className="novaris-primary-button">
             <span className="i-ph:sparkle" /> Start building
@@ -168,7 +172,10 @@ export default function Showcase() {
           <div className="novaris-section-heading">
             <div>
               <h2>Product inspiration</h2>
-              <p>Real websites to study for workflows and interaction ideas. These are references, not NOVARIS-made demos.</p>
+              <p>
+                Real websites to study for workflows and interaction ideas. These are references, not NOVARIS-made
+                demos.
+              </p>
             </div>
             <span className="novaris-live-indicator">Reference library</span>
           </div>
@@ -181,10 +188,21 @@ export default function Showcase() {
                 </div>
                 <h3>{item.name}</h3>
                 <p>{item.description}</p>
-                <div className="novaris-reference-build"><strong>Build with NOVARIS</strong><span>{item.build}</span></div>
+                <div className="novaris-reference-build">
+                  <strong>Build with NOVARIS</strong>
+                  <span>{item.build}</span>
+                </div>
                 <div className="novaris-reference-actions">
-                  <Link to={`/?agent=1&prompt=${encodeURIComponent(researchPrompt(item.name, item.description + " Build inspiration: " + item.build, item.url))}`} viewTransition className="novaris-text-action">Use this pattern in NOVARIS <span className="i-ph:arrow-right" /></Link>
-                  <a href={item.url} target="_blank" rel="noreferrer">Visit reference <span className="i-ph:arrow-up-right" /></a>
+                  <Link
+                    to={`/?agent=1&prompt=${encodeURIComponent(researchPrompt(item.name, item.description + ' Build inspiration: ' + item.build, item.url))}`}
+                    viewTransition
+                    className="novaris-text-action"
+                  >
+                    Use this pattern in NOVARIS <span className="i-ph:arrow-right" />
+                  </Link>
+                  <a href={item.url} target="_blank" rel="noreferrer">
+                    Visit reference <span className="i-ph:arrow-up-right" />
+                  </a>
                 </div>
               </article>
             ))}
@@ -195,7 +213,10 @@ export default function Showcase() {
           <div className="novaris-section-heading">
             <div>
               <h2>Open-source engineering library</h2>
-              <p>Choose a repository to send its URL and engineering focus into the builder. NOVARIS will be asked to inspect compatibility, licensing and security before proposing any reuse.</p>
+              <p>
+                Choose a repository to send its URL and engineering focus into the builder. NOVARIS will be asked to
+                inspect compatibility, licensing and security before proposing any reuse.
+              </p>
             </div>
             <span className="novaris-live-indicator">GitHub references</span>
           </div>
@@ -203,14 +224,28 @@ export default function Showcase() {
             {sourceReferences.map((repo) => (
               <article className="novaris-repo-card" key={repo.owner}>
                 <div className="novaris-repo-heading">
-                  <div><h3>{repo.name}</h3><span>{repo.owner}</span></div>
+                  <div>
+                    <h3>{repo.name}</h3>
+                    <span>{repo.owner}</span>
+                  </div>
                   <span className="novaris-template-tag">{repo.license}</span>
                 </div>
                 <p>{repo.focus}</p>
-                <div className="novaris-repo-action"><strong>How it can help</strong><span>{repo.action}</span></div>
+                <div className="novaris-repo-action">
+                  <strong>How it can help</strong>
+                  <span>{repo.action}</span>
+                </div>
                 <div className="novaris-reference-actions">
-                  <Link to={`/?agent=1&prompt=${encodeURIComponent(researchPrompt(repo.name, repo.focus + " " + repo.action, repo.url))}`} viewTransition className="novaris-text-action">Research with NOVARIS <span className="i-ph:arrow-right" /></Link>
-                  <a href={repo.url} target="_blank" rel="noreferrer">Open GitHub repository <span className="i-ph:arrow-up-right" /></a>
+                  <Link
+                    to={`/?agent=1&prompt=${encodeURIComponent(researchPrompt(repo.name, repo.focus + ' ' + repo.action, repo.url))}`}
+                    viewTransition
+                    className="novaris-text-action"
+                  >
+                    Research with NOVARIS <span className="i-ph:arrow-right" />
+                  </Link>
+                  <a href={repo.url} target="_blank" rel="noreferrer">
+                    Open GitHub repository <span className="i-ph:arrow-up-right" />
+                  </a>
                 </div>
               </article>
             ))}
@@ -218,16 +253,26 @@ export default function Showcase() {
         </section>
 
         <section className="novaris-section">
-          <div className="novaris-section-heading"><div><h2>What NOVARIS is working toward</h2><p>These are capability tracks, not claims that every feature is already available.</p></div></div>
+          <div className="novaris-section-heading">
+            <div>
+              <h2>What NOVARIS is working toward</h2>
+              <p>These are capability tracks, not claims that every feature is already available.</p>
+            </div>
+          </div>
           <div className="novaris-capability-grid">
             {capabilityTracks.map(([title, description], index) => (
               <article className="novaris-capability-card" key={title}>
-                <span>0{index + 1}</span><h3>{title}</h3><p>{description}</p>
+                <span>0{index + 1}</span>
+                <h3>{title}</h3>
+                <p>{description}</p>
               </article>
             ))}
           </div>
         </section>
-        <p className="novaris-footnote">All trademarks belong to their respective owners. NOVARIS uses these products as independent design and engineering references, not as endorsements or claims of affiliation.</p>
+        <p className="novaris-footnote">
+          All trademarks belong to their respective owners. NOVARIS uses these products as independent design and
+          engineering references, not as endorsements or claims of affiliation.
+        </p>
       </main>
     </div>
   );

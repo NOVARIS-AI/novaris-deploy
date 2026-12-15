@@ -398,7 +398,10 @@ export const BaseChat = React.forwardRef<HTMLDivElement, BaseChatProps>(
     const baseChat = (
       <div
         ref={ref}
-        className={classNames(styles.BaseChat, 'relative flex h-full min-h-0 w-full min-w-0 overflow-hidden bg-[#09090b] text-zinc-100')}
+        className={classNames(
+          styles.BaseChat,
+          'relative flex h-full min-h-0 w-full min-w-0 overflow-hidden bg-[#09090b] text-zinc-100',
+        )}
         data-chat-visible={showChat}
       >
         {showSidebar && <ClientOnly>{() => <Menu />}</ClientOnly>}
@@ -411,57 +414,135 @@ export const BaseChat = React.forwardRef<HTMLDivElement, BaseChatProps>(
           />
         )}
         <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden lg:flex-row w-full h-full">
-          <div className={classNames(styles.Chat, 'flex min-h-0 min-w-0 flex-1 flex-col lg:min-w-[var(--chat-min-width)] h-full overflow-hidden')}>
+          <div
+            className={classNames(
+              styles.Chat,
+              'flex min-h-0 min-w-0 flex-1 flex-col lg:min-w-[var(--chat-min-width)] h-full overflow-hidden',
+            )}
+          >
             {!chatStarted && (
               <section id="intro" className="novaris-builder-intro">
                 <div className="novaris-builder-kicker">
                   <span className="novaris-builder-mark">N</span>
                   <span>THE NOVARIS BUILD ENVIRONMENT</span>
-                  <span className="novaris-builder-live"><i /> READY</span>
+                  <span className="novaris-builder-live">
+                    <i /> READY
+                  </span>
                 </div>
                 <div className="novaris-builder-heading">
                   <div>
                     <p className="novaris-builder-overline">IDEA IN. PRODUCT OUT.</p>
-                    <h1>Build your next<br /><span>big idea.</span></h1>
+                    <h1>
+                      Build your next
+                      <br />
+                      <span>big idea.</span>
+                    </h1>
                     <p className="novaris-builder-description">
-                      Describe what you want to create. NOVARIS turns your instructions into a real project you can edit, preview and deploy.
+                      Describe what you want to create. NOVARIS turns your instructions into a real project you can
+                      edit, preview and deploy.
                     </p>
                   </div>
                   <div className="novaris-builder-visual" aria-hidden="true">
                     <div className="novaris-visual-window">
-                      <div className="novaris-visual-toolbar"><i /><i /><i /><span>your-project</span></div>
-                      <div className="novaris-visual-content">
-                        <div className="novaris-visual-sidebar"><b /><i /><i /><i /><i /></div>
-                        <div className="novaris-visual-main"><b /><span /><span /><div><i /><i /><i /></div></div>
+                      <div className="novaris-visual-toolbar">
+                        <i />
+                        <i />
+                        <i />
+                        <span>your-project</span>
                       </div>
-                      <div className="novaris-visual-status"><i /> Preview environment <span>LIVE</span></div>
+                      <div className="novaris-visual-content">
+                        <div className="novaris-visual-sidebar">
+                          <b />
+                          <i />
+                          <i />
+                          <i />
+                          <i />
+                        </div>
+                        <div className="novaris-visual-main">
+                          <b />
+                          <span />
+                          <span />
+                          <div>
+                            <i />
+                            <i />
+                            <i />
+                          </div>
+                        </div>
+                      </div>
+                      <div className="novaris-visual-status">
+                        <i /> Preview environment <span>LIVE</span>
+                      </div>
                     </div>
                   </div>
                 </div>
                 <div className="novaris-builder-section-label">
                   <span>START WITH A PROJECT TYPE</span>
-                  <span>SELECT A STARTER <i className="i-ph:arrow-down-right" /></span>
+                  <span>
+                    SELECT A STARTER <i className="i-ph:arrow-down-right" />
+                  </span>
                 </div>
                 <div className="novaris-builder-starters">
                   {[
-                    { title: 'Web application', detail: 'Dashboards, SaaS and platforms', prompt: 'Build a modern web application with a polished responsive interface, clear navigation and functional core screens.', icon: 'i-ph:browser' },
-                    { title: 'Online store', detail: 'Products, cart and checkout', prompt: 'Build a responsive online store with a product catalogue, product details, shopping cart and checkout experience.', icon: 'i-ph:shopping-bag-open' },
-                    { title: 'Mobile experience', detail: 'Mobile-first app interfaces', prompt: 'Build a mobile-first application with a polished navigation system, useful screens and responsive interactions.', icon: 'i-ph:device-mobile' },
-                    { title: 'AI product', detail: 'Assistants and AI-powered tools', prompt: 'Build an AI-powered product with a chat interface, conversation history, useful tool panels and a refined responsive UI.', icon: 'i-ph:sparkle' },
+                    {
+                      title: 'Web application',
+                      detail: 'Dashboards, SaaS and platforms',
+                      prompt:
+                        'Build a modern web application with a polished responsive interface, clear navigation and functional core screens.',
+                      icon: 'i-ph:browser',
+                    },
+                    {
+                      title: 'Online store',
+                      detail: 'Products, cart and checkout',
+                      prompt:
+                        'Build a responsive online store with a product catalogue, product details, shopping cart and checkout experience.',
+                      icon: 'i-ph:shopping-bag-open',
+                    },
+                    {
+                      title: 'Mobile experience',
+                      detail: 'Mobile-first app interfaces',
+                      prompt:
+                        'Build a mobile-first application with a polished navigation system, useful screens and responsive interactions.',
+                      icon: 'i-ph:device-mobile',
+                    },
+                    {
+                      title: 'AI product',
+                      detail: 'Assistants and AI-powered tools',
+                      prompt:
+                        'Build an AI-powered product with a chat interface, conversation history, useful tool panels and a refined responsive UI.',
+                      icon: 'i-ph:sparkle',
+                    },
                   ].map((item, index) => (
-                    <button key={item.title} type="button" onClick={(event) => handleSendMessage(event, item.prompt)} className="novaris-builder-starter">
+                    <button
+                      key={item.title}
+                      type="button"
+                      onClick={(event) => handleSendMessage(event, item.prompt)}
+                      className="novaris-builder-starter"
+                    >
                       <span className="novaris-starter-index">0{index + 1}</span>
-                      <span className="novaris-starter-icon"><i className={item.icon} /></span>
-                      <span className="novaris-starter-copy"><strong>{item.title}</strong><small>{item.detail}</small></span>
+                      <span className="novaris-starter-icon">
+                        <i className={item.icon} />
+                      </span>
+                      <span className="novaris-starter-copy">
+                        <strong>{item.title}</strong>
+                        <small>{item.detail}</small>
+                      </span>
                       <i className="i-ph:arrow-up-right novaris-starter-arrow" />
                     </button>
                   ))}
                 </div>
                 <div className="novaris-builder-capabilities">
-                  <span><i className="i-ph:code" /> Code editor</span>
-                  <span><i className="i-ph:eye" /> Live preview</span>
-                  <span><i className="i-ph:terminal-window" /> Terminal</span>
-                  <span><i className="i-ph:cloud-arrow-up" /> Deployment</span>
+                  <span>
+                    <i className="i-ph:code" /> Code editor
+                  </span>
+                  <span>
+                    <i className="i-ph:eye" /> Live preview
+                  </span>
+                  <span>
+                    <i className="i-ph:terminal-window" /> Terminal
+                  </span>
+                  <span>
+                    <i className="i-ph:cloud-arrow-up" /> Deployment
+                  </span>
                 </div>
               </section>
             )}

@@ -77,7 +77,12 @@ export const EditorPanel = memo(
 
     return (
       <Group orientation="horizontal" className="novaris-editor-layout">
-        <Panel defaultSize={20} minSize={15} collapsible className="border-r border-bolt-elements-borderColor novaris-file-panel">
+        <Panel
+          defaultSize={20}
+          minSize={15}
+          collapsible
+          className="border-r border-bolt-elements-borderColor novaris-file-panel"
+        >
           <div className="h-full">
             <Tabs.Root defaultValue="files" className="flex flex-col h-full novaris-file-tabs">
               <PanelHeader className="w-full text-sm font-medium text-bolt-elements-textSecondary px-1">
