@@ -140,12 +140,12 @@ const capabilityTracks = [
 
 function researchPrompt(title: string, detail: string, source: string) {
   return [
-    "Use this item from the NOVARIS Research Library in my current NOVARIS project.",
+    "NOVARIS_RESEARCH_TASK: Implement a research-backed improvement in my current NOVARIS project.",
     `Reference: ${title}`,
     `What to study: ${detail}`,
     `Source: ${source}`,
-    "First inspect the existing NOVARIS codebase and identify the closest existing module. Research the reference and its current public documentation/source where possible. Then explain the useful patterns, compatibility, dependencies, security implications, and license obligations. Do not copy branding, proprietary assets, or whole repositories. Do not add dependencies or overwrite working modules blindly. Prefer adapting a small, clearly licensed component or implementing an original NOVARIS-native equivalent. If code reuse is proposed, show the exact files and license evidence and ask before importing it. If the reference cannot be accessed, say so and do not pretend it was inspected.",
-  ].join("\\n\\n");
+    "Inspect the current project first, research the supplied public source with available web tools, compare what already exists, verify license and security constraints, then implement the smallest useful NOVARIS-native improvement. Preserve working modules, avoid copying branding or proprietary assets, and run relevant checks. If source access or verification is unavailable, state that clearly and do not fabricate findings.",
+  ].join("\n\n");
 }
 
 export default function Showcase() {
@@ -183,7 +183,7 @@ export default function Showcase() {
                 <p>{item.description}</p>
                 <div className="novaris-reference-build"><strong>Build with NOVARIS</strong><span>{item.build}</span></div>
                 <div className="novaris-reference-actions">
-                  <Link to={`/?prompt=${encodeURIComponent(researchPrompt(item.name, item.description + " Build inspiration: " + item.build, item.url))}`} viewTransition className="novaris-text-action">Use this pattern in NOVARIS <span className="i-ph:arrow-right" /></Link>
+                  <Link to={`/?agent=1&prompt=${encodeURIComponent(researchPrompt(item.name, item.description + " Build inspiration: " + item.build, item.url))}`} viewTransition className="novaris-text-action">Use this pattern in NOVARIS <span className="i-ph:arrow-right" /></Link>
                   <a href={item.url} target="_blank" rel="noreferrer">Visit reference <span className="i-ph:arrow-up-right" /></a>
                 </div>
               </article>
@@ -209,7 +209,7 @@ export default function Showcase() {
                 <p>{repo.focus}</p>
                 <div className="novaris-repo-action"><strong>How it can help</strong><span>{repo.action}</span></div>
                 <div className="novaris-reference-actions">
-                  <Link to={`/?prompt=${encodeURIComponent(researchPrompt(repo.name, repo.focus + " " + repo.action, repo.url))}`} viewTransition className="novaris-text-action">Research with NOVARIS <span className="i-ph:arrow-right" /></Link>
+                  <Link to={`/?agent=1&prompt=${encodeURIComponent(researchPrompt(repo.name, repo.focus + " " + repo.action, repo.url))}`} viewTransition className="novaris-text-action">Research with NOVARIS <span className="i-ph:arrow-right" /></Link>
                   <a href={repo.url} target="_blank" rel="noreferrer">Open GitHub repository <span className="i-ph:arrow-up-right" /></a>
                 </div>
               </article>
