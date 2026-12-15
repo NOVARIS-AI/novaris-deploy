@@ -26,6 +26,25 @@ export const loader: LoaderFunction = async ({ context }) => {
       let isConfigured = false;
       let configMethod: 'environment' | 'none' = 'none';
 
+      // Detect Novaris' configured server providers independently of model-registry
+      // initialization so the UI never falls back to OpenRouter just because the
+      // provider list is still loading.
+      const runtimeEnv = (context?.cloudflare?.env ?? {}) as unknown as Record<string, unknown>;
+      const runtimeValue = (key: string) => runtimeEnv[key] || process.env[key] || llmManager.env[key];
+      const expectedKey = providerName === 'Google'
+        ? 'GOOGLE_GENERATIVE_AI_API_KEY'
+        : providerName === 'Groq'
+          ? 'GROQ_API_KEY'
+          : undefined;
+      if (expectedKey) {
+        const value = runtimeValue(expectedKey);
+        if (typeof value === 'string' && value.trim().length > 10 &&
+            !value.includes('your_') && !value.includes('_here')) {
+          isConfigured = true;
+          configMethod = 'environment';
+        }
+      }
+
       if (providerInstance) {
         const config = providerInstance.config;
 
