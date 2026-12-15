@@ -158,19 +158,22 @@ export function usePreviewInspector(
     inspectorOriginalRef.current = null;
   };
 
-  const toggleInspectorMode = () => {
-    const newInspectorMode = !isInspectorMode;
-    setIsInspectorMode(newInspectorMode);
+  const setInspectorMode = (active: boolean) => {
+    setIsInspectorMode(active);
 
     if (iframeRef.current?.contentWindow) {
       iframeRef.current.contentWindow.postMessage(
         {
           type: 'INSPECTOR_ACTIVATE',
-          active: newInspectorMode,
+          active,
         },
         '*',
       );
     }
+  };
+
+  const toggleInspectorMode = () => {
+    setInspectorMode(!isInspectorMode);
   };
 
   return {
@@ -182,5 +185,6 @@ export function usePreviewInspector(
     resetInspectorEdits,
     closeInspectorPanel,
     toggleInspectorMode,
+    setInspectorMode,
   };
 }

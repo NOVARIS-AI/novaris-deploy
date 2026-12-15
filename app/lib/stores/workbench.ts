@@ -50,6 +50,7 @@ export class WorkbenchStore {
   showWorkbench: WritableAtom<boolean> = import.meta.hot?.data.showWorkbench ?? atom(true);
   projectGeneration: WritableAtom<number> = import.meta.hot?.data.projectGeneration ?? atom(0);
   currentView: WritableAtom<WorkbenchViewType> = import.meta.hot?.data.currentView ?? atom('code');
+  designMode: WritableAtom<boolean> = import.meta.hot?.data.designMode ?? atom(false);
   userSelectedView: WritableAtom<WorkbenchViewType | undefined> =
     import.meta.hot?.data.userSelectedView ?? atom<WorkbenchViewType | undefined>(undefined);
   unsavedFiles: WritableAtom<Set<string>> = import.meta.hot?.data.unsavedFiles ?? atom(new Set<string>());
@@ -76,6 +77,7 @@ export class WorkbenchStore {
       import.meta.hot.data.showWorkbench = this.showWorkbench;
       import.meta.hot.data.projectGeneration = this.projectGeneration;
       import.meta.hot.data.currentView = this.currentView;
+      import.meta.hot.data.designMode = this.designMode;
       import.meta.hot.data.userSelectedView = this.userSelectedView;
       import.meta.hot.data.actionAlert = this.actionAlert;
       import.meta.hot.data.supabaseAlert = this.supabaseAlert;
@@ -265,6 +267,7 @@ export class WorkbenchStore {
     this.artifactIdList = [];
     this.showWorkbench.set(true);
     this.currentView.set('code');
+    this.designMode.set(false);
     this.userSelectedView.set(undefined);
     this.unsavedFiles.set(new Set<string>());
     this.setSelectedFile(undefined);

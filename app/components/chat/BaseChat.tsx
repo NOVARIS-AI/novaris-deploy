@@ -11,6 +11,7 @@ import { ChatBox } from './ChatBox';
 import GitCloneButton from './GitCloneButton';
 import LlmErrorAlert from './LLMApiAlert';
 import type { DisplayMessage } from './Messages.client';
+import { MissionControl } from './MissionControl';
 import ProgressCompilation from './ProgressCompilation';
 import StarterTemplates from './StarterTemplates';
 import { ToolApprovalTray } from './ToolApprovalTray';
@@ -400,10 +401,29 @@ export const BaseChat = React.forwardRef<HTMLDivElement, BaseChatProps>(
         ref={ref}
         className={classNames(
           styles.BaseChat,
-          'relative flex h-full min-h-0 w-full min-w-0 overflow-hidden bg-[#09090b] text-zinc-100',
+          'novaris-mission-shell relative flex h-full min-h-0 w-full min-w-0 flex-row overflow-hidden bg-[#09090b] text-zinc-100',
         )}
         data-chat-visible={showChat}
       >
+        <header className="novaris-mission-topbar">
+          <a className="novaris-mission-brand" href="/" aria-label="NOVARIS home">
+            <span className="novaris-mission-mark">N</span>
+            <span>
+              <strong>NOVARIS</strong>
+              <small>MISSION CONTROL</small>
+            </span>
+          </a>
+          <div className="novaris-mission-project">
+            <span className="novaris-mission-live" />
+            <span>WORKSPACE</span>
+            <span className="novaris-mission-separator">/</span>
+            <strong>APP BUILDER</strong>
+          </div>
+          <div className="novaris-mission-top-actions">
+            <span className="novaris-mission-status">DEVELOPMENT ENVIRONMENT</span>
+          </div>
+        </header>
+        <MissionControl />
         {showSidebar && <ClientOnly>{() => <Menu />}</ClientOnly>}
         {chatStarted && showChat && (!showWorkbench || !shouldLoadWorkbench) && (
           <WorkbenchReopenButton
@@ -417,7 +437,12 @@ export const BaseChat = React.forwardRef<HTMLDivElement, BaseChatProps>(
           <div
             className={classNames(
               styles.Chat,
-              classNames('flex min-h-0 min-w-0 flex-1 flex-col h-full overflow-hidden', showWorkbench ? 'lg:flex-none lg:w-[var(--chat-min-width)] lg:max-w-[var(--chat-min-width)]' : 'lg:min-w-[var(--chat-min-width)]'),
+              classNames(
+                'novaris-ai-drawer flex min-h-0 min-w-0 flex-1 flex-col h-full overflow-hidden',
+                showWorkbench
+                  ? 'lg:flex-none lg:w-[var(--chat-min-width)] lg:max-w-[var(--chat-min-width)]'
+                  : 'lg:min-w-[var(--chat-min-width)]',
+              ),
             )}
           >
             {!chatStarted && (
@@ -690,7 +715,13 @@ export const BaseChat = React.forwardRef<HTMLDivElement, BaseChatProps>(
           </div>
           <ClientOnly>
             {() => (
-              <Suspense fallback={<div className="fixed inset-y-0 right-0 z-workbench flex w-[var(--workbench-inner-width)] items-center justify-center bg-[#111113] text-sm text-zinc-400">Loading workspace…</div>}>
+              <Suspense
+                fallback={
+                  <div className="fixed inset-y-0 right-0 z-workbench flex w-[var(--workbench-inner-width)] items-center justify-center bg-[#111113] text-sm text-zinc-400">
+                    Loading workspace…
+                  </div>
+                }
+              >
                 <LazyWorkbench
                   chatStarted={chatStarted}
                   isStreaming={isStreaming}
