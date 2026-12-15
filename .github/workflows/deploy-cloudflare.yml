@@ -89,15 +89,22 @@ jobs:
           printf '%s' "$GROQ_API_KEY" | pnpm exec wrangler secret put GROQ_API_KEY
 
       - name: Deployment summary
+        env:
+          GEMINI_CONFIGURED: ${{ steps.provider-secrets.outputs.gemini_configured }}
+          GROQ_CONFIGURED: ${{ steps.provider-secrets.outputs.groq_configured }}
         run: |
           {
             echo "## NOVARIS Deploy"
             echo "- Cloudflare Worker deployment completed."
-            if [ "${{ steps.provider-secrets.outputs.gemini_configured }}" = "true" ]; then\n              echo "- Gemini API secret synchronized to the Worker."\n            else\n              echo "- Gemini key not detected in GitHub Actions; existing Worker secret was left untouched."\n            fi
-            if [ "${{ steps.provider-secrets.outputs.groq_configured }}" = "true" ]; then
+            if [ "$GEMINI_CONFIGURED" = "true" ]; then
+              echo "- Gemini API secret synchronized to the Worker."
+            else
+              echo "- Gemini key not detected in GitHub Actions; existing Worker secret was left untouched."
+            fi
+            if [ "$GROQ_CONFIGURED" = "true" ]; then
               echo "- Groq API secret synchronized to the Worker."
             else
-              echo "- Groq secret was not present; Gemini remains enabled."
+              echo "- Groq secret was not present."
             fi
             echo "- App: https://novaris-deploy.schoolershubit5.workers.dev"
           } >> "$GITHUB_STEP_SUMMARY"
