@@ -222,8 +222,9 @@ export const ChatImpl = memo(
     useEffect(() => {
       if (environmentProviders.length === 0) return;
       const savedProvider = Cookies.get('selectedProvider');
-      const preferredName = savedProvider && environmentProviders.includes(savedProvider)
-        ? savedProvider
+      const hasSavedConfiguredProvider = Boolean(savedProvider && environmentProviders.includes(savedProvider));
+      const preferredName = hasSavedConfiguredProvider
+        ? savedProvider!
         : environmentProviders.includes('Google')
           ? 'Google'
           : environmentProviders.includes('Groq')
@@ -236,10 +237,7 @@ export const ChatImpl = memo(
       ) || preferred.staticModels?.[0];
       setProvider({ ...preferred, isEnvironmentReady: true } as ProviderInfo);
       setSecureCookie('selectedProvider', preferred.name, { expires: 30 });
-      if (firstModel && !Cookies.get('selectedModel')) {
-        setModel(firstModel.name);
-        setSecureCookie('selectedModel', firstModel.name, { expires: 30 });
-      } else if (firstModel && Cookies.get('selectedProvider') !== preferred.name) {
+      if (firstModel && !hasSavedConfiguredProvider) {
         setModel(firstModel.name);
         setSecureCookie('selectedModel', firstModel.name, { expires: 30 });
       }
