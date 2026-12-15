@@ -111,9 +111,9 @@ html[data-animated-transitions='false'] *::after {
   }
 }
 
-
 /* Novaris Deploy studio shell: keep editor and chat usable on narrow screens. */
-html, body {
+html,
+body {
   min-width: 320px;
   overflow-x: hidden;
 }

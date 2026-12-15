@@ -46,7 +46,9 @@ export async function loader({ request, context, params }: LoaderFunctionArgs) {
   }
 
   const result = await db
-    .prepare('SELECT file_path AS path, content, content_type AS contentType, updated_at AS updatedAt FROM project_files WHERE project_id = ? ORDER BY file_path')
+    .prepare(
+      'SELECT file_path AS path, content, content_type AS contentType, updated_at AS updatedAt FROM project_files WHERE project_id = ? ORDER BY file_path',
+    )
     .bind(projectId)
     .all();
 
@@ -90,6 +92,7 @@ export async function action({ request, context, params }: ActionFunctionArgs) {
   }
 
   let totalBytes = 0;
+
   const statements: D1PreparedStatement[] = [];
   const normalized: Array<{ path: string; content: string }> = [];
 
@@ -118,13 +121,17 @@ export async function action({ request, context, params }: ActionFunctionArgs) {
   for (const file of normalized) {
     statements.push(
       db
-        .prepare('INSERT INTO project_files (project_id, file_path, content, content_type, updated_at) VALUES (?, ?, ?, ?, CURRENT_TIMESTAMP)')
+        .prepare(
+          'INSERT INTO project_files (project_id, file_path, content, content_type, updated_at) VALUES (?, ?, ?, ?, CURRENT_TIMESTAMP)',
+        )
         .bind(projectId, file.path, file.content, file.path.endsWith('.json') ? 'application/json' : 'text/plain'),
     );
   }
 
   statements.push(
-    db.prepare('UPDATE projects SET updated_at = CURRENT_TIMESTAMP WHERE id = ? AND owner_id = ?').bind(projectId, user.id),
+    db
+      .prepare('UPDATE projects SET updated_at = CURRENT_TIMESTAMP WHERE id = ? AND owner_id = ?')
+      .bind(projectId, user.id),
   );
 
   await db.batch(statements);
