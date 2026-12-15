@@ -33,77 +33,19 @@ jobs:
           cache: pnpm
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
-      - name: Apply safe ESLint fixes
-        run: |
-          pnpm exec eslint --fix \
-            app/components/chat/BaseChat.tsx \
-            app/components/chat/Chat.client.tsx \
-            app/lib/.server/llm/stream-text.ts \
-            app/lib/common/prompts/prompts.ts \
-            app/components/chat/ChatBox.tsx \
-            app/components/chat/ModelSelector.tsx \
-            app/components/workbench/EditorPanel.tsx \
-            app/components/workbench/Workbench.client.tsx \
-            app/lib/server/novaris-auth.server.ts \
-            app/lib/server/novaris-db.server.ts \
-            app/routes/account.recovery.tsx \
-            app/routes/account.tsx \
-            app/routes/api.auth.login.ts \
-            app/routes/api.auth.logout.ts \
-            app/routes/api.auth.me.ts \
-            'app/routes/api.auth.oauth.$provider.callback.ts' \
-            'app/routes/api.auth.oauth.$provider.ts' \
-            app/routes/api.auth.register.ts \
-            app/routes/api.auth.reset-request.ts \
-            app/routes/api.auth.reset.ts \
-            app/routes/api.auth.verify-request.ts \
-            app/routes/api.auth.verify.ts \
-            app/routes/api.configured-providers.ts \
-            app/routes/api.novaris.db-status.ts \
-            app/routes/api.projects.ts \
-            app/routes/dashboard.tsx \
-            app/routes/deployments.tsx \
-            app/routes/showcase.tsx \
-            app/routes/templates.tsx
-      - name: Format changed application files
-        run: |
-          pnpm exec prettier --write \
-            app/components/chat/BaseChat.tsx \
-            app/components/chat/Chat.client.tsx \
-            app/lib/.server/llm/stream-text.ts \
-            app/lib/common/prompts/prompts.ts \
-            app/components/chat/ChatBox.tsx \
-            app/components/chat/ModelSelector.tsx \
-            app/components/workbench/EditorPanel.tsx \
-            app/components/workbench/Workbench.client.tsx \
-            app/lib/server/novaris-auth.server.ts \
-            app/lib/server/novaris-db.server.ts \
-            app/routes/account.recovery.tsx \
-            app/routes/account.tsx \
-            app/routes/api.auth.login.ts \
-            app/routes/api.auth.logout.ts \
-            app/routes/api.auth.me.ts \
-            'app/routes/api.auth.oauth.$provider.callback.ts' \
-            'app/routes/api.auth.oauth.$provider.ts' \
-            app/routes/api.auth.register.ts \
-            app/routes/api.auth.reset-request.ts \
-            app/routes/api.auth.reset.ts \
-            app/routes/api.auth.verify-request.ts \
-            app/routes/api.auth.verify.ts \
-            app/routes/api.configured-providers.ts \
-            app/routes/api.novaris.db-status.ts \
-            app/routes/api.projects.ts \
-            app/routes/dashboard.tsx \
-            app/routes/deployments.tsx \
-            app/routes/showcase.tsx \
-            app/routes/templates.tsx
+      - name: Apply safe automatic lint fixes
+        run: pnpm exec eslint --fix app
+      - name: Format all application source
+        run: pnpm exec prettier --write "app/**/*.{ts,tsx,js,jsx,json,css,scss,md}"
+      - name: Verify formatting and lint
+        run: pnpm run lint
       - name: Commit formatting fixes
         run: |
           if [ -n "$(git status --porcelain)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add app
-            git commit -m "chore: format NOVARIS implementation"
+            git commit -m "chore: format NOVARIS application"
             git push origin main
           else
             echo "No formatting changes required."
