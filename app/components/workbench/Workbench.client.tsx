@@ -423,7 +423,7 @@ export const Workbench = memo(
         variants={workbenchVariants}
         className="z-workbench novaris-workbench"
       >
-          <div
+        <div
           className={classNames(
             'novaris-workbench-panel fixed top-[calc(var(--header-height)+1.2rem)] bottom-6 w-[var(--workbench-inner-width)] z-0 transition-[left,width] duration-200 bolt-ease-cubic-bezier',
             {
@@ -485,11 +485,7 @@ export const Workbench = memo(
                             disabled={isSyncing}
                           >
                             <div className="flex items-center gap-2">
-                              {isSyncing ? (
-                                <div className="i-ph:spinner" />
-                              ) : (
-                                <div className="i-ph:cloud-arrow-down" />
-                              )}
+                              {isSyncing ? <div className="i-ph:spinner" /> : <div className="i-ph:cloud-arrow-down" />}
                               <span>{isSyncing ? 'Syncing...' : 'Sync Files'}</span>
                             </div>
                           </DropdownMenu.Item>
