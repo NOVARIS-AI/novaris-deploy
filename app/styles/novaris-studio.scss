@@ -1210,3 +1210,238 @@
     font-size: clamp(39px, 11vw, 48px);
   }
 }
+
+
+/* Builder home: make the project-start flow visually distinct and touch-friendly. */
+.novaris-builder-intro {
+  width: min(1160px, 100%);
+  margin: 0 auto;
+  padding-left: clamp(18px, 3vw, 38px);
+  padding-right: clamp(18px, 3vw, 38px);
+  padding-bottom: 34px;
+}
+.novaris-builder-kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #a3a3a3;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: .16em;
+}
+.novaris-builder-mark {
+  display: grid;
+  width: 27px;
+  height: 27px;
+  place-items: center;
+  border: 1px solid rgba(255,255,255,.22);
+  border-radius: 7px;
+  background: #f5f5f5;
+  color: #090909;
+  font-size: 13px;
+  letter-spacing: 0;
+}
+.novaris-builder-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  padding: 6px 9px;
+  border: 1px solid rgba(255,255,255,.13);
+  border-radius: 999px;
+  color: #e5e5e5;
+  letter-spacing: .08em;
+}
+.novaris-builder-live i,
+.novaris-visual-status i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #e5e5e5;
+}
+.novaris-builder-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(260px, .9fr);
+  align-items: center;
+  padding: clamp(34px, 6vh, 64px) 0 44px;
+}
+.novaris-builder-overline {
+  margin-bottom: 16px;
+  color: #a3a3a3;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .2em;
+}
+.novaris-builder-heading h1 {
+  margin: 0;
+  color: #fafafa;
+  font-size: clamp(46px, 6.2vw, 76px);
+  font-weight: 760;
+  line-height: .99;
+  letter-spacing: -.075em;
+}
+.novaris-builder-heading h1 span {
+  color: #8d8d8d;
+}
+.novaris-builder-description {
+  max-width: 510px;
+  margin-top: 22px;
+  color: #a3a3a3;
+  font-size: 14px;
+  line-height: 1.8;
+}
+.novaris-builder-visual {
+  display: flex;
+  justify-content: flex-end;
+  perspective: 1000px;
+}
+.novaris-visual-window {
+  width: min(100%, 390px);
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.17);
+  border-radius: 13px;
+  background: linear-gradient(145deg,#191919,#0d0d0d);
+  box-shadow: 0 28px 80px rgba(0,0,0,.45);
+}
+.novaris-visual-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 12px;
+  border-bottom: 1px solid rgba(255,255,255,.09);
+}
+.novaris-visual-toolbar i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #777;
+}
+.novaris-visual-toolbar span {
+  margin-left: 8px;
+  color: #a3a3a3;
+  font-size: 9px;
+}
+.novaris-visual-content {
+  display: grid;
+  grid-template-columns: 62px 1fr;
+  min-height: 180px;
+}
+.novaris-visual-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 12px;
+  border-right: 1px solid rgba(255,255,255,.08);
+}
+.novaris-visual-sidebar b,
+.novaris-visual-sidebar i,
+.novaris-visual-main b,
+.novaris-visual-main > span,
+.novaris-visual-main div i {
+  display: block;
+  border-radius: 4px;
+  background: rgba(255,255,255,.14);
+}
+.novaris-visual-sidebar b { width: 28px; height: 20px; background: #eee; }
+.novaris-visual-sidebar i { width: 35px; height: 5px; }
+.novaris-visual-main { padding: 20px; }
+.novaris-visual-main b { width: 55%; height: 12px; margin-bottom: 16px; background: #eee; }
+.novaris-visual-main > span { width: 90%; height: 6px; margin: 9px 0; }
+.novaris-visual-main > span:last-of-type { width: 62%; }
+.novaris-visual-main div { display: flex; gap: 8px; margin-top: 18px; }
+.novaris-visual-main div i { width: 31%; height: 43px; border: 1px solid rgba(255,255,255,.1); background: #222; }
+.novaris-visual-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 13px;
+  border-top: 1px solid rgba(255,255,255,.09);
+  color: #a3a3a3;
+  font-size: 9px;
+}
+.novaris-visual-status span { margin-left: auto; color: #f5f5f5; font-weight: 800; letter-spacing: .12em; }
+.novaris-builder-section-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 12px;
+  color: #a3a3a3;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .14em;
+}
+.novaris-builder-starters {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 10px;
+}
+.novaris-builder-starter {
+  display: flex;
+  min-width: 0;
+  min-height: 118px;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 15px 12px;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 10px;
+  background: #111;
+  color: #fafafa;
+  text-align: left;
+  transition: border-color .18s ease, background .18s ease, transform .18s ease;
+}
+.novaris-builder-starter:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255,255,255,.34);
+  background: #191919;
+}
+.novaris-starter-index {
+  color: #737373;
+  font-size: 9px;
+  font-weight: 800;
+}
+.novaris-starter-icon {
+  display: grid;
+  width: 31px;
+  height: 31px;
+  flex: none;
+  place-items: center;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 8px;
+  background: #1d1d1d;
+  color: #f5f5f5;
+}
+.novaris-starter-copy { display: flex; min-width: 0; flex: 1; flex-direction: column; gap: 7px; }
+.novaris-starter-copy strong { color: #f5f5f5; font-size: 11px; font-weight: 700; }
+.novaris-starter-copy small { color: #929292; font-size: 10px; line-height: 1.5; }
+.novaris-starter-arrow { margin-left: auto; color: #777; font-size: 13px; }
+.novaris-builder-capabilities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 23px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255,255,255,.1);
+}
+.novaris-builder-capabilities span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #a3a3a3;
+  font-size: 10px;
+}
+.novaris-builder-capabilities i { color: #e5e5e5; }
+@media (max-width: 850px) {
+  .novaris-builder-heading { grid-template-columns: 1fr; gap: 30px; }
+  .novaris-builder-visual { justify-content: flex-start; }
+  .novaris-builder-starters { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 520px) {
+  .novaris-builder-heading { padding: 30px 0 28px; }
+  .novaris-builder-heading h1 { font-size: clamp(42px, 12vw, 58px); }
+  .novaris-builder-description { font-size: 13px; }
+  .novaris-builder-starters { grid-template-columns: 1fr; }
+  .novaris-builder-starter { min-height: 76px; align-items: center; }
+  .novaris-builder-section-label span:last-child { display: none; }
+  .novaris-builder-capabilities { gap: 12px; }
+}
