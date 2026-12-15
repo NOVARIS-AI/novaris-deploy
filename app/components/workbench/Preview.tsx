@@ -26,6 +26,7 @@ export const Preview = memo(({ selectedElement, setSelectedElement }: PreviewPro
   const [isFullscreen, setIsFullscreen] = useState(false);
   const hasSelectedPreview = useRef(false);
   const previews = useStore(workbenchStore.previews);
+  const designMode = useStore(workbenchStore.designMode);
   const activePreview = previews[activePreviewIndex];
   const [displayPath, setDisplayPath] = useState('/');
   const [iframeUrl, setIframeUrl] = useState<string | undefined>();
@@ -182,6 +183,13 @@ export const Preview = memo(({ selectedElement, setSelectedElement }: PreviewPro
     closeInspectorPanel,
     toggleInspectorMode,
   } = usePreviewInspector(iframeRef, selectedElement, setSelectedElement);
+
+  useEffect(() => {
+    if (designMode && !isInspectorMode) {
+      toggleInspectorMode();
+      workbenchStore.designMode.set(false);
+    }
+  }, [designMode, isInspectorMode, toggleInspectorMode]);
 
   return (
     <div ref={containerRef} className={`w-full h-full flex flex-col relative`}>
