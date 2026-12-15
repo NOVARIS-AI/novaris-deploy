@@ -497,7 +497,11 @@ export const ChatImpl = memo(
           handleError(error, 'chat');
         } finally {
           setFakeLoading(false);
-        useEffect(() => {
+        }
+      })();
+    }, [messages, sendChatMessage, chatMode]);
+
+    useEffect(() => {
       const prompt = searchParams.get('prompt');
 
       if (!prompt) {
@@ -541,11 +545,6 @@ export const ChatImpl = memo(
         }) as any,
       );
     }, [agentMode, chatMode, model, provider, sendChatMessage]);
-
-any,
-        );
-      }
-    }, [model, provider, searchParams]);
 
     const { enhancingPrompt, promptEnhanced, enhancePrompt, resetEnhancer } = usePromptEnhancer();
     const { parsedMessages, parseMessages, resetParsedMessages } = useMessageParser();
