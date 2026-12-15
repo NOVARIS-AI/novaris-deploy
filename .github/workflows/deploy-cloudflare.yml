@@ -68,7 +68,7 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           GERMINI_API_KEY: ${{ secrets.GERMINI_API_KEY }}
         run: |
-          printf '%s' "$GOOGLE_GENERATIVE_AI_API_KEY" | pnpm exec wrangler secret put GOOGLE_GENERATIVE_AI_API_KEY
+          printf '%s' "$GERMINI_API_KEY" | pnpm exec wrangler secret put GOOGLE_GENERATIVE_AI_API_KEY
 
       - name: Connect Groq key when configured
         if: steps.provider-secrets.outputs.groq_configured == 'true'
