@@ -262,3 +262,15 @@ body:has(.novaris-settings-route) [role="dialog"] [class*="bg-purple-500/10"],
 body:has(.novaris-settings-route) [role="dialog"] [class*="bg-purple-500/20"] { background:rgba(255,255,255,.08) !important; }
 body:has(.novaris-settings-route) [role="dialog"] [class*="text-purple-600"],
 body:has(.novaris-settings-route) [role="dialog"] [class*="text-purple-400"] { color:#d4d4d8 !important; }
+
+
+/* Research library actions route references into the real conversational builder. */
+.novaris-reference-actions { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-top:16px; }
+.novaris-reference-actions a { display:inline-flex; align-items:center; gap:6px; color:#d4d4d8; font-size:12px; font-weight:650; text-decoration:none; }
+.novaris-reference-actions a:hover { color:#fff; }
+.novaris-reference-actions .novaris-text-action { padding:8px 10px; border:1px solid rgba(255,255,255,.16); border-radius:8px; background:rgba(255,255,255,.055); }
+.novaris-reference-actions .novaris-text-action:hover { border-color:rgba(255,255,255,.3); background:rgba(255,255,255,.1); }
+@media(max-width:650px) {
+  .novaris-reference-actions { align-items:stretch; flex-direction:column; }
+  .novaris-reference-actions a { width:fit-content; }
+}
