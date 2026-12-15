@@ -417,7 +417,7 @@ export const BaseChat = React.forwardRef<HTMLDivElement, BaseChatProps>(
           <div
             className={classNames(
               styles.Chat,
-              'flex min-h-0 min-w-0 flex-1 flex-col lg:min-w-[var(--chat-min-width)] h-full overflow-hidden',
+              classNames('flex min-h-0 min-w-0 flex-1 flex-col h-full overflow-hidden', showWorkbench ? 'lg:flex-none lg:w-[var(--chat-min-width)] lg:max-w-[var(--chat-min-width)]' : 'lg:min-w-[var(--chat-min-width)]'),
             )}
           >
             {!chatStarted && (
@@ -688,21 +688,19 @@ export const BaseChat = React.forwardRef<HTMLDivElement, BaseChatProps>(
               </div>
             </div>
           </div>
-          {chatStarted && shouldLoadWorkbench && (Transcript || transcriptError) && (
-            <ClientOnly>
-              {() => (
-                <Suspense fallback={null}>
-                  <LazyWorkbench
-                    chatStarted={chatStarted}
-                    isStreaming={isStreaming}
-                    selectedElement={selectedElement}
-                    setSelectedElement={setSelectedElement}
-                    exportChat={exportChat}
-                  />
-                </Suspense>
-              )}
-            </ClientOnly>
-          )}
+          <ClientOnly>
+            {() => (
+              <Suspense fallback={<div className="fixed inset-y-0 right-0 z-workbench flex w-[var(--workbench-inner-width)] items-center justify-center bg-[#111113] text-sm text-zinc-400">Loading workspace…</div>}>
+                <LazyWorkbench
+                  chatStarted={chatStarted}
+                  isStreaming={isStreaming}
+                  selectedElement={selectedElement}
+                  setSelectedElement={setSelectedElement}
+                  exportChat={exportChat}
+                />
+              </Suspense>
+            )}
+          </ClientOnly>
         </div>
       </div>
     );
