@@ -153,3 +153,23 @@ body { background:var(--novaris-bg); color:var(--novaris-text); }
   .novaris-builder-capabilities { gap:11px; }
   .novaris-builder-capabilities span { font-size:9px; }
 }
+
+
+/* Code workbench surfaces */
+.novaris-editor-layout { overflow:hidden; border:1px solid rgba(255,255,255,.09); border-radius:10px; background:#0b0b0e; }
+.novaris-file-panel { background:#101014; }
+.novaris-code-panel { min-width:0; background:#0b0b0e; }
+.novaris-editor-layout [role="tablist"] { border-bottom:1px solid var(--novaris-line); }
+.novaris-editor-layout [role="tab"][data-state="active"] { color:#fafafa !important; background:rgba(255,255,255,.07) !important; }
+.novaris-editor-layout [role="tab"]:focus-visible { outline:2px solid #d4d4d8; outline-offset:-2px; }
+.novaris-editor-layout .cm-editor { background:#0b0b0e !important; }
+.novaris-editor-layout .cm-gutters { background:#101014 !important; border-right:1px solid var(--novaris-line) !important; }
+.novaris-editor-layout .cm-activeLineGutter,.novaris-editor-layout .cm-activeLine { background:rgba(255,255,255,.035) !important; }
+.novaris-editor-layout .cm-cursor { border-left-color:#f4f4f5 !important; }
+.novaris-editor-layout .cm-selectionBackground { background:rgba(255,255,255,.12) !important; }
+.novaris-workbench-frame,.novaris-workbench-toolbar { border-color:var(--novaris-line) !important; background:#101014 !important; }
+.novaris-workbench-toolbar button[aria-pressed="true"],.novaris-workbench-toolbar [data-state="active"] { background:#27272a !important; color:#fafafa !important; }
+@media(max-width:767px) {
+  .novaris-editor-layout { border-radius:0; }
+  .novaris-editor-layout .novaris-file-panel { max-width:38vw; }
+}
