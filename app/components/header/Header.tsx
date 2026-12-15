@@ -11,10 +11,10 @@ const HeaderActionButtons = lazy(() =>
 );
 
 const navigation = [
-  { href: '/', label: 'Workspace', icon: 'i-ph:squares-four' },
-  { href: '/dashboard', label: 'Overview', icon: 'i-ph:chart-pie-slice' },
-  { href: '/templates', label: 'Templates', icon: 'i-ph:stack' },
-  { href: '/deployments', label: 'Deployments', icon: 'i-ph:rocket-launch' },
+  { href: '/', label: 'Workspace', icon: 'i-ph:terminal-window' },
+  { href: '/dashboard', label: 'Overview', icon: 'i-ph:squares-four' },
+  { href: '/templates', label: 'Templates', icon: 'i-ph:layout' },
+  { href: '/deployments', label: 'Deployments', icon: 'i-ph:cloud-arrow-up' },
 ];
 
 export function Header() {
@@ -24,10 +24,14 @@ export function Header() {
 
   return (
     <header className="novaris-topbar">
-      <a href="/" className="novaris-brand" aria-label="Novaris Deploy home">
+      <a href="/" className="novaris-brand" aria-label="NOVARIS Deploy home">
         <span className="novaris-brand-mark">N</span>
-        <span className="novaris-brand-name">novaris<span>deploy</span></span>
+        <span className="novaris-brand-lockup">
+          <span className="novaris-brand-name">NOVARIS</span>
+          <span className="novaris-brand-product">DEPLOY</span>
+        </span>
       </a>
+      <div className="novaris-header-divider" aria-hidden="true" />
       <nav className="novaris-nav" aria-label="Main navigation">
         {navigation.map((item) => {
           const active = item.href === '/' ? location.pathname === '/' || location.pathname.startsWith('/chat/') : location.pathname === item.href || location.pathname.startsWith(item.href + '/');
@@ -45,8 +49,9 @@ export function Header() {
             {(Transcript || transcriptFailed) && <ClientOnly>{() => <Suspense fallback={null}><HeaderActionButtons chatStarted={chat.started} /></Suspense>}</ClientOnly>}
           </>
         )}
+        <span className="novaris-cloud-status"><span /> Cloud ready</span>
         <a href="/account" className="novaris-account-link"><span className="i-ph:user-circle" /> Account</a>
-        <a href="/deployments" className="novaris-publish"><span className="i-ph:arrow-up-right" /> Publish</a>
+        <a href="/deployments" className="novaris-publish"><span className="i-ph:arrow-up-right" /> Deploy</a>
       </div>
     </header>
   );
