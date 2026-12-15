@@ -1568,7 +1568,10 @@
   background: var(--mc-canvas) !important;
 }
 .novaris-mission-topbar {
-  position: relative;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
   z-index: 80;
   display: flex;
   flex: 0 0 var(--mc-topbar-height);
@@ -1591,7 +1594,7 @@
 .novaris-mission-live { width:7px; height:7px; border-radius:50%; background:#34d399; box-shadow:0 0 10px rgba(52,211,153,.45); }
 .novaris-mission-separator { color:#475569; }
 .novaris-mission-status { padding:7px 10px; border:1px solid var(--mc-stroke); border-radius:7px; color:#94a3b8; font-size:9px; letter-spacing:.1em; }
-.novaris-mission-body { position:relative; min-height:0; flex:1; }
+.novaris-mission-body { position:relative; min-height:0; height:calc(100% - var(--mc-topbar-height)); flex:1; margin-top:var(--mc-topbar-height); }
 .novaris-mission-body > .novaris-ai-drawer {
   position:fixed !important;
   z-index:45 !important;
@@ -1607,14 +1610,14 @@
   border-left:1px solid var(--mc-stroke);
   background:#0e131b !important;
 }
-.novaris-workbench.novaris-workbench-panel {
+.novaris-workbench .novaris-workbench-panel {
   top:calc(var(--mc-topbar-height) + 12px) !important;
   right:var(--mc-ai-width) !important;
   bottom:12px !important;
   left:var(--mc-rail-width) !important;
   width:auto !important;
 }
-.novaris-workbench.novaris-workbench-panel > div {
+.novaris-workbench .novaris-workbench-panel > div {
   width:100% !important;
   left:0 !important;
 }
@@ -1638,14 +1641,14 @@
     border-left:0;
     border-bottom:1px solid var(--mc-stroke);
   }
-  .novaris-workbench.novaris-workbench-panel {
+  .novaris-workbench .novaris-workbench-panel {
     top:calc(54% + var(--mc-topbar-height)) !important;
     right:0 !important;
     bottom:0 !important;
     left:0 !important;
     width:100% !important;
   }
-  .novaris-workbench.novaris-workbench-panel > div { top:0 !important; bottom:0 !important; }
+  .novaris-workbench .novaris-workbench-panel > div { top:0 !important; bottom:0 !important; }
 }
 @media (max-width: 600px) {
   .novaris-mission-status { display:none; }
