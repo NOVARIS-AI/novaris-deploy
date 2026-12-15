@@ -133,3 +133,44 @@
   #intro>div:last-child button { min-height:66px; }
   .z-prompt { padding:10px !important; }
 }
+
+
+/* Novaris App Engine — actual workbench workspace refresh */
+.novaris-workbench { z-index: 30; }
+.novaris-workbench-frame {
+  background: #101014 !important;
+  border: 1px solid rgba(255,255,255,.10) !important;
+  border-radius: 14px !important;
+  box-shadow: 0 24px 80px rgba(0,0,0,.42) !important;
+}
+.novaris-workbench-toolbar {
+  min-height: 54px;
+  padding: 9px 13px !important;
+  background: #141419;
+  border-bottom: 1px solid rgba(255,255,255,.075) !important;
+}
+.novaris-view-switcher { display:flex; align-items:center; padding:3px; border:1px solid rgba(255,255,255,.08); border-radius:10px; background:#0c0c10; }
+.novaris-view-switcher button { min-height:30px; border-radius:7px; color:#92929d; font-size:11px; transition:all .16s ease; }
+.novaris-view-switcher button[aria-pressed="true"],
+.novaris-view-switcher button[data-state="active"] { background:#272330; color:#f4f4f5; box-shadow:0 1px 4px rgba(0,0,0,.25); }
+.novaris-editor-layout { background:#101014; }
+.novaris-file-panel { background:#121217; border-color:rgba(255,255,255,.075) !important; }
+.novaris-file-tabs [role="tablist"] { min-height:46px; gap:4px; padding:0 10px; border-bottom:1px solid rgba(255,255,255,.065); background:#141419; }
+.novaris-file-tabs [role="tab"] { padding:0 10px !important; border-radius:7px !important; color:#85858f !important; font-size:11px !important; }
+.novaris-file-tabs [role="tab"][data-state="active"] { background:#25232d !important; color:#e9e5ff !important; }
+.novaris-code-panel { min-width:0; background:#0e0e12; }
+.novaris-code-panel .cm-editor { background:#0e0e12 !important; }
+.novaris-code-panel .cm-gutters { background:#0e0e12 !important; border-color:rgba(255,255,255,.055) !important; }
+.novaris-code-panel .cm-activeLineGutter,
+.novaris-code-panel .cm-activeLine { background:rgba(255,255,255,.035) !important; }
+.novaris-workbench-frame [class*="PanelHeader"] { min-height:43px; background:#141419; border-color:rgba(255,255,255,.065) !important; }
+.novaris-workbench-frame button { transition:background .16s ease,border-color .16s ease,color .16s ease; }
+.novaris-workbench-frame button:hover { border-color:rgba(167,139,250,.28); }
+.novaris-workbench-frame [data-panel-resize-handle] { background:rgba(255,255,255,.045); }
+.novaris-workbench-frame [data-panel-resize-handle]:hover { background:rgba(167,139,250,.45); }
+@media(max-width:767px) {
+  .novaris-workbench-frame { border-radius:0 !important; }
+  .novaris-workbench-toolbar { min-height:48px; padding:7px 9px !important; gap:5px !important; }
+  .novaris-view-switcher button { padding:0 8px; font-size:10px; }
+  .novaris-file-tabs [role="tablist"] { min-height:42px; padding:0 6px; }
+}
