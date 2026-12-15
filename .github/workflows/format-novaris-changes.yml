@@ -1,0 +1,108 @@
+name: Format NOVARIS changes
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "app/**"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: novaris-format-main
+  cancel-in-progress: false
+
+jobs:
+  format:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12.21.0
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Apply safe ESLint fixes
+        run: |
+          pnpm exec eslint --fix \
+            app/components/chat/BaseChat.tsx \
+            app/components/chat/Chat.client.tsx \
+            app/components/chat/ChatBox.tsx \
+            app/components/chat/ModelSelector.tsx \
+            app/components/workbench/EditorPanel.tsx \
+            app/components/workbench/Workbench.client.tsx \
+            app/lib/server/novaris-auth.server.ts \
+            app/lib/server/novaris-db.server.ts \
+            app/routes/account.recovery.tsx \
+            app/routes/account.tsx \
+            app/routes/api.auth.login.ts \
+            app/routes/api.auth.logout.ts \
+            app/routes/api.auth.me.ts \
+            'app/routes/api.auth.oauth.$provider.callback.ts' \
+            'app/routes/api.auth.oauth.$provider.ts' \
+            app/routes/api.auth.register.ts \
+            app/routes/api.auth.reset-request.ts \
+            app/routes/api.auth.reset.ts \
+            app/routes/api.auth.verify-request.ts \
+            app/routes/api.auth.verify.ts \
+            app/routes/api.configured-providers.ts \
+            app/routes/api.novaris.db-status.ts \
+            app/routes/api.projects.ts \
+            app/routes/dashboard.tsx \
+            app/routes/deployments.tsx \
+            app/routes/showcase.tsx \
+            app/routes/templates.tsx
+      - name: Format changed application files
+        run: |
+          pnpm exec prettier --write \
+            app/components/chat/BaseChat.tsx \
+            app/components/chat/Chat.client.tsx \
+            app/components/chat/ChatBox.tsx \
+            app/components/chat/ModelSelector.tsx \
+            app/components/workbench/EditorPanel.tsx \
+            app/components/workbench/Workbench.client.tsx \
+            app/lib/server/novaris-auth.server.ts \
+            app/lib/server/novaris-db.server.ts \
+            app/routes/account.recovery.tsx \
+            app/routes/account.tsx \
+            app/routes/api.auth.login.ts \
+            app/routes/api.auth.logout.ts \
+            app/routes/api.auth.me.ts \
+            'app/routes/api.auth.oauth.$provider.callback.ts' \
+            'app/routes/api.auth.oauth.$provider.ts' \
+            app/routes/api.auth.register.ts \
+            app/routes/api.auth.reset-request.ts \
+            app/routes/api.auth.reset.ts \
+            app/routes/api.auth.verify-request.ts \
+            app/routes/api.auth.verify.ts \
+            app/routes/api.configured-providers.ts \
+            app/routes/api.novaris.db-status.ts \
+            app/routes/api.projects.ts \
+            app/routes/dashboard.tsx \
+            app/routes/deployments.tsx \
+            app/routes/showcase.tsx \
+            app/routes/templates.tsx
+      - name: Commit formatting fixes
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add app
+            git commit -m "chore: format NOVARIS implementation"
+            git push origin main
+          else
+            echo "No formatting changes required."
+          fi
