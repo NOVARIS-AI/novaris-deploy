@@ -20,6 +20,7 @@ import { ImportFolderButton } from '~/components/chat/ImportFolderButton';
 import { ImportZipButton } from '~/components/chat/ImportZipButton';
 import DeployChatAlert from '~/components/deploy/DeployAlert';
 import { Menu } from '~/components/sidebar/Menu.client';
+import { MissionControl } from './MissionControl';
 import type { ElementInfo } from '~/components/workbench/Inspector';
 import { WorkbenchReopenButton } from '~/components/workbench/WorkbenchReopenButton';
 import { API_KEYS_UPDATED_EVENT, type ApiKeysUpdatedDetail } from '~/lib/api/apiKeys';
@@ -420,6 +421,7 @@ export const BaseChat = React.forwardRef<HTMLDivElement, BaseChatProps>(
             <span className="novaris-mission-status">DEVELOPMENT ENVIRONMENT</span>
           </div>
         </header>
+        <MissionControl />
         {showSidebar && <ClientOnly>{() => <Menu />}</ClientOnly>}
         {chatStarted && showChat && (!showWorkbench || !shouldLoadWorkbench) && (
           <WorkbenchReopenButton
