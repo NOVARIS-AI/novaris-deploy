@@ -39,21 +39,22 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          GERMINI_API_KEY: ${{ secrets.GERMINI_API_KEY }}
-          LEGACY_GEMINI_API_KEY: ${{ secrets.GOOGLE_GENERATIVE_AI_API_KEY }}
         run: |
           test -n "$CLOUDFLARE_API_TOKEN" || { echo "::error::Missing GitHub secret CLOUDFLARE_API_TOKEN"; exit 1; }
           test -n "$CLOUDFLARE_ACCOUNT_ID" || { echo "::error::Missing GitHub secret CLOUDFLARE_ACCOUNT_ID"; exit 1; }
-          if [ -z "$GERMINI_API_KEY" ] && [ -z "$LEGACY_GEMINI_API_KEY" ]; then
-            echo "::error::Missing Gemini key. Add GERMINI_API_KEY as a Repository secret (or GOOGLE_GENERATIVE_AI_API_KEY as a legacy fallback)."
-            exit 1
-          fi
 
-      - name: Detect optional Groq secret
+      - name: Detect optional provider secrets
         id: provider-secrets
         env:
+          GERMINI_API_KEY: ${{ secrets.GERMINI_API_KEY }}
+          LEGACY_GEMINI_API_KEY: ${{ secrets.GOOGLE_GENERATIVE_AI_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
         run: |
+          if [ -n "$GERMINI_API_KEY" ] || [ -n "$LEGACY_GEMINI_API_KEY" ]; then
+            echo "gemini_configured=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "gemini_configured=false" >> "$GITHUB_OUTPUT"
+          fi
           if [ -n "$GROQ_API_KEY" ]; then
             echo "groq_configured=true" >> "$GITHUB_OUTPUT"
           else
@@ -67,6 +68,7 @@ jobs:
         run: pnpm run deploy
 
       - name: Connect Gemini key to Cloudflare Worker
+        if: steps.provider-secrets.outputs.gemini_configured == 'true'
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -91,7 +93,7 @@ jobs:
           {
             echo "## NOVARIS Deploy"
             echo "- Cloudflare Worker deployment completed."
-            echo "- Gemini API secret synchronized to the Worker."
+            if [ "${{ steps.provider-secrets.outputs.gemini_configured }}" = "true" ]; then\n              echo "- Gemini API secret synchronized to the Worker."\n            else\n              echo "- Gemini key not detected in GitHub Actions; existing Worker secret was left untouched."\n            fi
             if [ "${{ steps.provider-secrets.outputs.groq_configured }}" = "true" ]; then
               echo "- Groq API secret synchronized to the Worker."
             else
