@@ -408,8 +408,10 @@ export const BaseChat = React.forwardRef<HTMLDivElement, BaseChatProps>(
         <header className="novaris-mission-topbar">
           <a className="novaris-mission-brand" href="/" aria-label="NOVARIS home">
             <span className="novaris-mission-mark">N</span>
-            <span><strong>NOVARIS</strong>
-            <small>MISSION CONTROL</small></span>
+            <span>
+              <strong>NOVARIS</strong>
+              <small>MISSION CONTROL</small>
+            </span>
           </a>
           <div className="novaris-mission-project">
             <span className="novaris-mission-live" />
@@ -713,11 +715,13 @@ export const BaseChat = React.forwardRef<HTMLDivElement, BaseChatProps>(
           </div>
           <ClientOnly>
             {() => (
-              <Suspense fallback={
-                <div className="fixed inset-y-0 right-0 z-workbench flex w-[var(--workbench-inner-width)] items-center justify-center bg-[#111113] text-sm text-zinc-400">
-                  Loading workspace…
-                </div>
-              }>
+              <Suspense
+                fallback={
+                  <div className="fixed inset-y-0 right-0 z-workbench flex w-[var(--workbench-inner-width)] items-center justify-center bg-[#111113] text-sm text-zinc-400">
+                    Loading workspace…
+                  </div>
+                }
+              >
                 <LazyWorkbench
                   chatStarted={chatStarted}
                   isStreaming={isStreaming}
