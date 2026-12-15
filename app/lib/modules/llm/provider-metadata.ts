@@ -1,6 +1,6 @@
 import type { ProviderMetadata } from './types';
 
-export const DEFAULT_PROVIDER_NAME = 'OpenRouter';
+export const DEFAULT_PROVIDER_NAME = 'Google';
 
 // Shared by the model picker and server providers without importing their SDKs.
 export const PROVIDER_METADATA = {
