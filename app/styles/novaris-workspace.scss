@@ -214,12 +214,12 @@ body { background:var(--novaris-bg); color:var(--novaris-text); }
 .novaris-settings-route-heading { max-width:1320px; margin:0 auto 20px; }
 .novaris-settings-route-heading h1 { margin:8px 0; color:#fafafa; font-size:clamp(25px,4vw,36px); font-weight:750; letter-spacing:-.055em; }
 .novaris-settings-route-heading p { color:#92929d; font-size:13px; }
-.novaris-settings-route [role="dialog"] { border-color:rgba(255,255,255,.12) !important; border-radius:18px !important; background:#101014 !important; color:#f4f4f5 !important; }
-.novaris-settings-route [role="dialog"] aside { border-color:rgba(255,255,255,.1) !important; background:#0c0c0f !important; }
-.novaris-settings-route [role="dialog"] button[class*="bg-purple"],.novaris-settings-route [role="dialog"] button[class*="bg-violet"] { background:rgba(255,255,255,.09) !important; color:#fafafa !important; }
-.novaris-settings-route [role="dialog"] [class*="text-purple"],.novaris-settings-route [role="dialog"] [class*="text-violet"] { color:#d4d4d8 !important; }
-.novaris-settings-route [role="dialog"] [class*="border-bolt-elements"] { border-color:rgba(255,255,255,.1) !important; }
-.novaris-settings-route [role="dialog"] [class*="text-bolt-elements"] { color:#d4d4d8; }
+body:has(.novaris-settings-route) [role="dialog"] { border-color:rgba(255,255,255,.12) !important; border-radius:18px !important; background:#101014 !important; color:#f4f4f5 !important; }
+body:has(.novaris-settings-route) [role="dialog"] aside { border-color:rgba(255,255,255,.1) !important; background:#0c0c0f !important; }
+body:has(.novaris-settings-route) [role="dialog"] button[class*="bg-purple"],body:has(.novaris-settings-route) [role="dialog"] button[class*="bg-violet"] { background:rgba(255,255,255,.09) !important; color:#fafafa !important; }
+body:has(.novaris-settings-route) [role="dialog"] [class*="text-purple"],body:has(.novaris-settings-route) [role="dialog"] [class*="text-violet"] { color:#d4d4d8 !important; }
+body:has(.novaris-settings-route) [role="dialog"] [class*="border-bolt-elements"] { border-color:rgba(255,255,255,.1) !important; }
+body:has(.novaris-settings-route) [role="dialog"] [class*="text-bolt-elements"] { color:#d4d4d8; }
 .novaris-terminal-shell { border-color:rgba(255,255,255,.12) !important; background:#09090b !important; }
 .novaris-terminal-shell .bg-bolt-elements-background-depth-2 { background:#111114 !important; }
 .novaris-terminal-shell .bg-bolt-elements-terminals-background { background:#09090b !important; }
@@ -249,3 +249,16 @@ body { background:var(--novaris-bg); color:var(--novaris-text); }
   .novaris-topbar-actions { margin-left:auto; }
   .novaris-account-profile { display:none; }
 }
+
+body:has(.novaris-settings-route) [data-radix-portal] > div.fixed.inset-0 { background:#09090b; }
+body:has(.novaris-settings-route) [role="dialog"] {
+  width:min(1500px,calc(100vw - 28px)) !important;
+  height:calc(100dvh - 28px) !important;
+  max-height:calc(100dvh - 28px) !important;
+}
+body:has(.novaris-settings-route) [role="dialog"] aside button[aria-label],
+body:has(.novaris-settings-route) [role="dialog"] aside button { border-radius:8px; }
+body:has(.novaris-settings-route) [role="dialog"] [class*="bg-purple-500/10"],
+body:has(.novaris-settings-route) [role="dialog"] [class*="bg-purple-500/20"] { background:rgba(255,255,255,.08) !important; }
+body:has(.novaris-settings-route) [role="dialog"] [class*="text-purple-600"],
+body:has(.novaris-settings-route) [role="dialog"] [class*="text-purple-400"] { color:#d4d4d8 !important; }
