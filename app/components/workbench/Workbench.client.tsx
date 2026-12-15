@@ -418,13 +418,12 @@ export const Workbench = memo(
     }, []);
 
     return (
-      chatStarted && (
-        <motion.div
-          initial="closed"
-          animate={showWorkbench ? 'open' : 'closed'}
-          variants={workbenchVariants}
-          className="z-workbench novaris-workbench"
-        >
+      <motion.div
+        initial="closed"
+        animate={showWorkbench ? 'open' : 'closed'}
+        variants={workbenchVariants}
+        className="z-workbench novaris-workbench"
+      >
           <div
             className={classNames(
               'fixed top-[calc(var(--header-height)+1.2rem)] bottom-6 w-[var(--workbench-inner-width)] z-0 transition-[left,width] duration-200 bolt-ease-cubic-bezier',
@@ -568,8 +567,7 @@ export const Workbench = memo(
               </div>
             </div>
           </div>
-        </motion.div>
-      )
+      </motion.div>
     );
   },
 );
