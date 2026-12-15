@@ -525,7 +525,7 @@ export const ChatImpl = memo(
       void sendChatMessage(
         createMessage({
           role: 'user',
-          text: `[Model: ${model}]\\n\\n[Provider: ${provider.name}]\\n\\n${prompt}`,
+          text: `[Model: ${model}]\n\n[Provider: ${provider.name}]\n\n${prompt}`,
         }) as any,
       );
     }, [model, provider, searchParams, agentMode]);
@@ -541,7 +541,7 @@ export const ChatImpl = memo(
       void sendChatMessage(
         createMessage({
           role: 'user',
-          text: `[Model: ${model}]\\n\\n[Provider: ${provider.name}]\\n\\n${prompt}`,
+          text: `[Model: ${model}]\n\n[Provider: ${provider.name}]\n\n${prompt}`,
         }) as any,
       );
     }, [agentMode, chatMode, model, provider, sendChatMessage]);
