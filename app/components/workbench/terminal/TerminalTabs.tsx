@@ -119,6 +119,7 @@ export const TerminalTabs = memo(() => {
 
   return (
     <Panel
+      className="novaris-terminal-shell"
       panelRef={terminalPanelRef}
       defaultSize={showTerminal ? DEFAULT_TERMINAL_SIZE : MINIMIZED_TERMINAL_SIZE}
       minSize={MINIMIZED_TERMINAL_SIZE}
