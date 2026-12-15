@@ -2,6 +2,7 @@ import fc from 'fast-check';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { BaseProvider } from './base-provider';
 import { LLMManager } from './manager';
+import { DEFAULT_PROVIDER_NAME } from './provider-metadata';
 
 class FakeProvider extends BaseProvider {
   constructor() {
@@ -144,9 +145,9 @@ describe('LLMManager', () => {
     }
   });
 
-  it('defaults to OpenRouter regardless of registration order', () => {
+  it('defaults to the configured provider regardless of registration order', () => {
     const manager = LLMManager.getInstance({});
-    expect(manager.getDefaultProvider().name).toBe('OpenRouter');
+    expect(manager.getDefaultProvider().name).toBe(DEFAULT_PROVIDER_NAME);
   });
 
   it('getProvider returns the registered provider', () => {
