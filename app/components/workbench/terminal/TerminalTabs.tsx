@@ -48,7 +48,7 @@ export const TerminalTabs = memo(() => {
     (index: number) => {
       if (index === 0) {
         return;
-      } // Can't close bolt terminal
+      } // Can't close the Novaris terminal
 
       const terminalRef = terminalRefs.current.get(index);
 
@@ -153,7 +153,7 @@ export const TerminalTabs = memo(() => {
           <div className="flex items-center bg-bolt-elements-background-depth-2 border-y border-bolt-elements-borderColor gap-1.5 min-h-[34px] p-2">
             {Array.from({ length: terminalCount + 1 }, (_, index) => {
               const isActive = activeTerminal === index;
-              const terminalName = index === 0 ? 'Bolt Terminal' : `Terminal ${index}`;
+              const terminalName = index === 0 ? 'Novaris Terminal' : `Terminal ${index}`;
 
               return (
                 <React.Fragment key={index}>
@@ -253,7 +253,7 @@ export const TerminalTabs = memo(() => {
           {Array.from({ length: terminalCount + 1 }, (_, index) => {
             const isActive = activeTerminal === index;
 
-            logger.debug(`Starting bolt terminal [${index}]`);
+            logger.debug(`Starting Novaris terminal [${index}]`);
 
             if (index == 0) {
               return (
