@@ -174,3 +174,46 @@
   .novaris-view-switcher button { padding:0 8px; font-size:10px; }
   .novaris-file-tabs [role="tablist"] { min-height:42px; padding:0 6px; }
 }
+
+
+/* NOVARIS brand palette: strict black, white and neutral greys. */
+:root {
+  --novaris-bg:#080808;
+  --novaris-panel:#111111;
+  --novaris-panel-raised:#191919;
+  --novaris-line:rgba(255,255,255,.12);
+  --novaris-muted:#a3a3a3;
+  --novaris-text:#fafafa;
+  --novaris-accent:#ffffff;
+  --novaris-accent-strong:#d4d4d4;
+  --primary-color:rgba(255,255,255,var(--gradient-opacity));
+  --secondary-color:rgba(220,220,220,var(--gradient-opacity));
+  --accent-color:rgba(190,190,190,var(--gradient-opacity));
+  --bolt-elements-borderColorActive:#ffffff;
+  --bolt-elements-button-primary-background:#ffffff;
+  --bolt-elements-button-primary-backgroundHover:#e5e5e5;
+  --bolt-elements-button-primary-text:#080808;
+  --bolt-elements-item-contentAccent:#ffffff;
+  --bolt-elements-item-backgroundAccent:rgba(255,255,255,.12);
+  --bolt-elements-loader-progress:#ffffff;
+  --bolt-elements-messages-linkColor:#ffffff;
+  --bolt-elements-sidebar-buttonBackgroundDefault:rgba(255,255,255,.10);
+  --bolt-elements-sidebar-buttonBackgroundHover:rgba(255,255,255,.18);
+  --bolt-elements-sidebar-buttonText:#ffffff;
+}
+.novaris-brand-mark { border-color:rgba(255,255,255,.3) !important; background:#ffffff !important; color:#080808 !important; box-shadow:none !important; }
+.novaris-brand-name span,.novaris-eyebrow,.novaris-shortcut-copy em,.novaris-template-footer a,.novaris-card-link { color:#e5e5e5 !important; }
+.novaris-nav-link.active,.novaris-filter.active,.novaris-filter:hover { border-color:rgba(255,255,255,.24) !important; background:rgba(255,255,255,.10) !important; color:#ffffff !important; }
+.novaris-publish,.novaris-primary-button { background:#ffffff !important; color:#080808 !important; box-shadow:none !important; }
+.novaris-publish:hover,.novaris-primary-button:hover { background:#dedede !important; color:#080808 !important; }
+.novaris-metric-icon,.novaris-shortcut-icon,.novaris-deploy-icon { border-color:rgba(255,255,255,.16) !important; background:rgba(255,255,255,.07) !important; color:#ffffff !important; }
+.novaris-template-visual { background:linear-gradient(145deg,#202020,#111111) !important; color:#ffffff !important; }
+.novaris-shortcut:hover,.novaris-template-card:hover,.novaris-deploy-card:hover { border-color:rgba(255,255,255,.28) !important; }
+.novaris-status.ready { color:#f4f4f5 !important; }
+.novaris-status.ready:before { background:#ffffff !important; box-shadow:none !important; }
+.novaris-cloudflare-note { color:#ffffff !important; }
+.novaris-workbench-frame { border-color:rgba(255,255,255,.14) !important; }
+.novaris-view-switcher button[aria-pressed="true"],
+.novaris-view-switcher button[data-state="active"] { background:#303030 !important; color:#ffffff !important; }
+.novaris-file-tabs [role="tab"][data-state="active"] { background:#303030 !important; color:#ffffff !important; }
+.novaris-workbench-frame [data-panel-resize-handle]:hover { background:rgba(255,255,255,.5) !important; }
