@@ -38,6 +38,8 @@ jobs:
           pnpm exec eslint --fix \
             app/components/chat/BaseChat.tsx \
             app/components/chat/Chat.client.tsx \
+            app/lib/.server/llm/stream-text.ts \
+            app/lib/common/prompts/prompts.ts \
             app/components/chat/ChatBox.tsx \
             app/components/chat/ModelSelector.tsx \
             app/components/workbench/EditorPanel.tsx \
@@ -68,6 +70,8 @@ jobs:
           pnpm exec prettier --write \
             app/components/chat/BaseChat.tsx \
             app/components/chat/Chat.client.tsx \
+            app/lib/.server/llm/stream-text.ts \
+            app/lib/common/prompts/prompts.ts \
             app/components/chat/ChatBox.tsx \
             app/components/chat/ModelSelector.tsx \
             app/components/workbench/EditorPanel.tsx \
