@@ -29,6 +29,26 @@ export const loader: LoaderFunction = async ({ context }) => {
       if (providerInstance) {
         const config = providerInstance.config;
 
+        // Explicit server-side readiness for the two Novaris production providers.
+        // GitHub Actions secrets are not automatically available at Worker runtime;
+        // Cloudflare Worker bindings are read here without ever returning secret values.
+        const runtimeEnv = (context?.cloudflare?.env ?? {}) as unknown as Record<string, unknown>;
+        const runtimeValue = (key: string) =>
+          runtimeEnv[key] || process.env[key] || llmManager.env[key];
+        const expectedKey = providerName === 'Google'
+          ? 'GOOGLE_GENERATIVE_AI_API_KEY'
+          : providerName === 'Groq'
+            ? 'GROQ_API_KEY'
+            : undefined;
+        if (expectedKey) {
+          const value = runtimeValue(expectedKey);
+          if (typeof value === 'string' && value.trim().length > 10 &&
+              !value.includes('your_') && !value.includes('_here')) {
+            isConfigured = true;
+            configMethod = 'environment';
+          }
+        }
+
         // Explicitly detect the server-side Gemini key in both Workers and Node runtimes.
         // Only expose readiness metadata; never return the secret value.
         if (providerName === 'Google') {
