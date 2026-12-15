@@ -76,10 +76,10 @@ export const EditorPanel = memo(
     }, [editorDocument, unsavedFiles]);
 
     return (
-      <Group orientation="horizontal">
-        <Panel defaultSize={20} minSize={15} collapsible className="border-r border-bolt-elements-borderColor">
+      <Group orientation="horizontal" className="novaris-editor-layout">
+        <Panel defaultSize={20} minSize={15} collapsible className="border-r border-bolt-elements-borderColor novaris-file-panel">
           <div className="h-full">
-            <Tabs.Root defaultValue="files" className="flex flex-col h-full">
+            <Tabs.Root defaultValue="files" className="flex flex-col h-full novaris-file-tabs">
               <PanelHeader className="w-full text-sm font-medium text-bolt-elements-textSecondary px-1">
                 <div className="h-full flex-shrink-0 flex items-center justify-between w-full">
                   <Tabs.List className="h-full flex-shrink-0 flex items-center">
@@ -136,7 +136,7 @@ export const EditorPanel = memo(
         </Panel>
 
         <Separator />
-        <Panel className="flex flex-col" defaultSize={80} minSize={20}>
+        <Panel className="flex flex-col novaris-code-panel" defaultSize={78} minSize={20}>
           <PanelHeader className="overflow-x-auto">
             {activeFileSegments?.length && (
               <div className="flex items-center flex-1 text-sm">
