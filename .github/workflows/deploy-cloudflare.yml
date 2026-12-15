@@ -1,0 +1,83 @@
+name: Deploy NOVARIS Deploy to Cloudflare
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: novaris-cloudflare-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Build, connect API secrets, and deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: pnpm
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v5
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Verify required deployment credentials
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          GOOGLE_GENERATIVE_AI_API_KEY: ${{ secrets.GOOGLE_GENERATIVE_AI_API_KEY }}
+        run: |
+          test -n "$CLOUDFLARE_API_TOKEN" || { echo "::error::Missing GitHub secret CLOUDFLARE_API_TOKEN"; exit 1; }
+          test -n "$CLOUDFLARE_ACCOUNT_ID" || { echo "::error::Missing GitHub secret CLOUDFLARE_ACCOUNT_ID"; exit 1; }
+          test -n "$GOOGLE_GENERATIVE_AI_API_KEY" || { echo "::error::Missing GitHub secret GOOGLE_GENERATIVE_AI_API_KEY"; exit 1; }
+
+      - name: Build and deploy Worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: pnpm run deploy
+
+      - name: Connect Gemini key to Cloudflare Worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          GOOGLE_GENERATIVE_AI_API_KEY: ${{ secrets.GOOGLE_GENERATIVE_AI_API_KEY }}
+        run: |
+          printf '%s' "$GOOGLE_GENERATIVE_AI_API_KEY" | pnpm exec wrangler secret put GOOGLE_GENERATIVE_AI_API_KEY
+
+      - name: Connect Groq key when configured
+        if: ${{ secrets.GROQ_API_KEY != '' }}
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+        run: |
+          printf '%s' "$GROQ_API_KEY" | pnpm exec wrangler secret put GROQ_API_KEY
+
+      - name: Deployment summary
+        run: |
+          {
+            echo "## NOVARIS Deploy"
+            echo "- Cloudflare Worker deployment completed."
+            echo "- Gemini API secret synchronized to the Worker."
+            if [ "${{ secrets.GROQ_API_KEY != '' }}" = "true" ]; then
+              echo "- Groq API secret synchronized to the Worker."
+            else
+              echo "- Groq secret was not present; Gemini remains enabled."
+            fi
+            echo "- App: https://novaris-deploy.schoolershubit5.workers.dev"
+          } >> "$GITHUB_STEP_SUMMARY"
