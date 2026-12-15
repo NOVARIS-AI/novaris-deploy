@@ -413,30 +413,55 @@ export const BaseChat = React.forwardRef<HTMLDivElement, BaseChatProps>(
         <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden lg:flex-row w-full h-full">
           <div className={classNames(styles.Chat, 'flex min-h-0 min-w-0 flex-1 flex-col lg:min-w-[var(--chat-min-width)] h-full overflow-hidden')}>
             {!chatStarted && (
-              <section id="intro" className="mx-auto mt-[8vh] w-full max-w-4xl px-4 pb-8 sm:mt-[11vh] sm:px-6">
-                <div className="mb-5 flex items-center justify-center gap-2 text-[11px] font-semibold uppercase tracking-[0.24em] text-violet-300">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_12px_#34d399]" />
-                  NOVARIS APP ENGINE
+              <section id="intro" className="novaris-builder-intro">
+                <div className="novaris-builder-kicker">
+                  <span className="novaris-builder-mark">N</span>
+                  <span>THE NOVARIS BUILD ENVIRONMENT</span>
+                  <span className="novaris-builder-live"><i /> READY</span>
                 </div>
-                <h1 className="text-center text-4xl font-semibold tracking-[-0.045em] text-white sm:text-5xl lg:text-6xl">
-                  What are we building <span className="text-violet-300">today?</span>
-                </h1>
-                <p className="mx-auto mt-4 max-w-xl text-center text-sm leading-6 text-zinc-400 sm:text-base">
-                  Turn an idea into a working app. Describe what you need and Novaris will help you build, refine and ship it.
-                </p>
-                <div className="mx-auto mt-8 grid w-full max-w-3xl grid-cols-1 gap-2 sm:grid-cols-2">
+                <div className="novaris-builder-heading">
+                  <div>
+                    <p className="novaris-builder-overline">IDEA IN. PRODUCT OUT.</p>
+                    <h1>Build your next<br /><span>big idea.</span></h1>
+                    <p className="novaris-builder-description">
+                      Describe what you want to create. NOVARIS turns your instructions into a real project you can edit, preview and deploy.
+                    </p>
+                  </div>
+                  <div className="novaris-builder-visual" aria-hidden="true">
+                    <div className="novaris-visual-window">
+                      <div className="novaris-visual-toolbar"><i /><i /><i /><span>your-project</span></div>
+                      <div className="novaris-visual-content">
+                        <div className="novaris-visual-sidebar"><b /><i /><i /><i /><i /></div>
+                        <div className="novaris-visual-main"><b /><span /><span /><div><i /><i /><i /></div></div>
+                      </div>
+                      <div className="novaris-visual-status"><i /> Preview environment <span>LIVE</span></div>
+                    </div>
+                  </div>
+                </div>
+                <div className="novaris-builder-section-label">
+                  <span>START WITH A PROJECT TYPE</span>
+                  <span>SELECT A STARTER <i className="i-ph:arrow-down-right" /></span>
+                </div>
+                <div className="novaris-builder-starters">
                   {[
-                    { title: 'SaaS dashboard', detail: 'A polished workspace with analytics and accounts', prompt: 'Build a modern SaaS dashboard with analytics, a responsive sidebar, user accounts and a clean settings area.', icon: 'i-ph:chart-line-up' },
-                    { title: 'Online store', detail: 'Product pages, cart and checkout flow', prompt: 'Build a responsive online store with a product catalogue, product details, shopping cart and checkout experience.', icon: 'i-ph:shopping-bag-open' },
-                    { title: 'Mobile app', detail: 'A mobile-first app experience', prompt: 'Build a mobile-first application with a polished navigation system, useful screens and responsive interactions.', icon: 'i-ph:device-mobile' },
-                    { title: 'AI assistant', detail: 'A chat interface with useful AI workflows', prompt: 'Build an AI assistant web app with a chat interface, conversation history, tool panels and a refined dark UI.', icon: 'i-ph:sparkle' },
-                  ].map((item) => (
-                    <button key={item.title} type="button" onClick={(event) => handleSendMessage(event, item.prompt)} className="group flex min-w-0 items-center gap-3 rounded-xl border border-white/10 bg-white/[0.035] p-4 text-left transition hover:border-violet-400/50 hover:bg-violet-400/[0.08]">
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.05] text-lg text-violet-300"><span className={item.icon} /></span>
-                      <span className="min-w-0 flex-1"><span className="block text-sm font-semibold text-zinc-100">{item.title}</span><span className="mt-1 block truncate text-xs text-zinc-500">{item.detail}</span></span>
-                      <span className="i-ph:arrow-up-right shrink-0 text-zinc-500 transition group-hover:text-violet-300" />
+                    { title: 'Web application', detail: 'Dashboards, SaaS and platforms', prompt: 'Build a modern web application with a polished responsive interface, clear navigation and functional core screens.', icon: 'i-ph:browser' },
+                    { title: 'Online store', detail: 'Products, cart and checkout', prompt: 'Build a responsive online store with a product catalogue, product details, shopping cart and checkout experience.', icon: 'i-ph:shopping-bag-open' },
+                    { title: 'Mobile experience', detail: 'Mobile-first app interfaces', prompt: 'Build a mobile-first application with a polished navigation system, useful screens and responsive interactions.', icon: 'i-ph:device-mobile' },
+                    { title: 'AI product', detail: 'Assistants and AI-powered tools', prompt: 'Build an AI-powered product with a chat interface, conversation history, useful tool panels and a refined responsive UI.', icon: 'i-ph:sparkle' },
+                  ].map((item, index) => (
+                    <button key={item.title} type="button" onClick={(event) => handleSendMessage(event, item.prompt)} className="novaris-builder-starter">
+                      <span className="novaris-starter-index">0{index + 1}</span>
+                      <span className="novaris-starter-icon"><i className={item.icon} /></span>
+                      <span className="novaris-starter-copy"><strong>{item.title}</strong><small>{item.detail}</small></span>
+                      <i className="i-ph:arrow-up-right novaris-starter-arrow" />
                     </button>
                   ))}
+                </div>
+                <div className="novaris-builder-capabilities">
+                  <span><i className="i-ph:code" /> Code editor</span>
+                  <span><i className="i-ph:eye" /> Live preview</span>
+                  <span><i className="i-ph:terminal-window" /> Terminal</span>
+                  <span><i className="i-ph:cloud-arrow-up" /> Deployment</span>
                 </div>
               </section>
             )}
