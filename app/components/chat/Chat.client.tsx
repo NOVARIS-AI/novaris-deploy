@@ -301,6 +301,7 @@ export const ChatImpl = memo(
      */
     const [progressAnnotations, setProgressAnnotations] = useState<ProgressAnnotation[]>([]);
     const pendingTemplateContinuationRef = useRef<UIMessage | null>(null);
+    const pendingResearchPromptRef = useRef<string | null>(null);
     const parsedStarterSetupMessagesRef = useRef(new Set<string>());
 
     const pendingTemplateParserRef = useRef<(messages: { id: string; role?: string }[], isLoading: boolean) => void>(
@@ -496,23 +497,52 @@ export const ChatImpl = memo(
           handleError(error, 'chat');
         } finally {
           setFakeLoading(false);
-        }
-      })();
-    }, [messages, sendChatMessage, chatMode]);
-
-    useEffect(() => {
+        useEffect(() => {
       const prompt = searchParams.get('prompt');
 
-      // console.log(prompt, searchParams, model, provider);
+      if (!prompt) {
+        return;
+      }
 
-      if (prompt) {
-        setSearchParams({});
-        runAnimation();
-        void sendChatMessage(
-          createMessage({
-            role: 'user',
-            text: `[Model: ${model}]\n\n[Provider: ${provider.name}]\n\n${prompt}`,
-          }) as any,
+      const researchMode = searchParams.get('agent') === '1';
+      setSearchParams({});
+      runAnimation();
+
+      if (researchMode) {
+        pendingResearchPromptRef.current = prompt;
+        setChatMode('build');
+        if (!agentMode) {
+          setAgentMode(true);
+          setSecureCookie('agentMode', 'true', { expires: 30 });
+        }
+        return;
+      }
+
+      void sendChatMessage(
+        createMessage({
+          role: 'user',
+          text: `[Model: ${model}]\\n\\n[Provider: ${provider.name}]\\n\\n${prompt}`,
+        }) as any,
+      );
+    }, [model, provider, searchParams, agentMode]);
+
+    useEffect(() => {
+      const prompt = pendingResearchPromptRef.current;
+
+      if (!prompt || !agentMode || chatMode !== 'build') {
+        return;
+      }
+
+      pendingResearchPromptRef.current = null;
+      void sendChatMessage(
+        createMessage({
+          role: 'user',
+          text: `[Model: ${model}]\\n\\n[Provider: ${provider.name}]\\n\\n${prompt}`,
+        }) as any,
+      );
+    }, [agentMode, chatMode, model, provider, sendChatMessage]);
+
+any,
         );
       }
     }, [model, provider, searchParams]);
