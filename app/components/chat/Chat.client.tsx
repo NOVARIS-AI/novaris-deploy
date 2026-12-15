@@ -208,23 +208,38 @@ export const ChatImpl = memo(
     }, []);
 
     const availableProviders = useMemo(() => {
-      const configuredGoogle = environmentProviders.includes('Google')
-        ? PROVIDER_LIST.find((item) => item.name === 'Google')
-        : undefined;
-      if (!configuredGoogle) return activeProviders;
-      const readyGoogle = { ...configuredGoogle, isEnvironmentReady: true } as ProviderInfo;
-      return [...activeProviders.filter((item) => item.name !== 'Google'), readyGoogle];
+      const configured = environmentProviders
+        .map((name) => PROVIDER_LIST.find((item) => item.name === name))
+        .filter((item): item is (typeof PROVIDER_LIST)[number] => Boolean(item))
+        .map((item) => ({ ...item, isEnvironmentReady: true }) as ProviderInfo);
+      const configuredNames = new Set(configured.map((item) => item.name));
+      return [
+        ...activeProviders.filter((item) => !configuredNames.has(item.name)),
+        ...configured,
+      ];
     }, [activeProviders, environmentProviders]);
 
     useEffect(() => {
-      if (!environmentProviders.includes('Google')) return;
-      const google = PROVIDER_LIST.find((item) => item.name === 'Google');
-      const firstModel = google?.staticModels?.find((item) => item.name === 'gemini-3.5-flash') || google?.staticModels?.[0];
-      if (google) {
-        setProvider({ ...google, isEnvironmentReady: true } as ProviderInfo);
-        setSecureCookie('selectedProvider', 'Google', { expires: 30 });
-      }
-      if (firstModel) {
+      if (environmentProviders.length === 0) return;
+      const savedProvider = Cookies.get('selectedProvider');
+      const preferredName = savedProvider && environmentProviders.includes(savedProvider)
+        ? savedProvider
+        : environmentProviders.includes('Google')
+          ? 'Google'
+          : environmentProviders.includes('Groq')
+            ? 'Groq'
+            : environmentProviders[0];
+      const preferred = PROVIDER_LIST.find((item) => item.name === preferredName);
+      if (!preferred) return;
+      const firstModel = preferred.staticModels?.find((item) =>
+        preferred.name === 'Google' ? item.name === 'gemini-3.5-flash' : item.name === 'llama-3.3-70b-versatile',
+      ) || preferred.staticModels?.[0];
+      setProvider({ ...preferred, isEnvironmentReady: true } as ProviderInfo);
+      setSecureCookie('selectedProvider', preferred.name, { expires: 30 });
+      if (firstModel && !Cookies.get('selectedModel')) {
+        setModel(firstModel.name);
+        setSecureCookie('selectedModel', firstModel.name, { expires: 30 });
+      } else if (firstModel && Cookies.get('selectedProvider') !== preferred.name) {
         setModel(firstModel.name);
         setSecureCookie('selectedModel', firstModel.name, { expires: 30 });
       }
