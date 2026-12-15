@@ -1006,3 +1006,208 @@
 #intro > div:last-child button:hover {
   border-color: rgba(255, 255, 255, 0.22) !important;
 }
+
+
+/* NOVARIS Deploy interface refresh — clearer product navigation and builder-first hierarchy. */
+.novaris-topbar {
+  min-height: 62px;
+  gap: 18px;
+  padding: 0 clamp(14px, 2.2vw, 30px);
+  background: rgba(8, 8, 8, 0.97);
+  border-bottom-color: rgba(255, 255, 255, 0.13);
+}
+.novaris-brand {
+  gap: 11px;
+}
+.novaris-brand-mark {
+  width: 35px;
+  height: 35px;
+  border-radius: 9px !important;
+  font-size: 16px;
+}
+.novaris-brand-lockup {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+}
+.novaris-brand-product {
+  color: #858585;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .19em;
+}
+.novaris-header-divider {
+  width: 1px;
+  height: 26px;
+  flex: none;
+  background: rgba(255,255,255,.13);
+}
+.novaris-nav {
+  gap: 3px;
+}
+.novaris-nav-link {
+  min-height: 36px;
+  padding: 0 11px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 650;
+}
+.novaris-nav-link.active {
+  border-color: rgba(255,255,255,.16);
+  background: #202020;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.05);
+}
+.novaris-nav-link > span {
+  font-size: 14px;
+}
+.novaris-cloud-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #a3a3a3;
+  font-size: 10px;
+  white-space: nowrap;
+}
+.novaris-cloud-status > span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #d4d4d4;
+  box-shadow: 0 0 9px rgba(255,255,255,.25);
+}
+.novaris-account-link {
+  min-height: 35px;
+  padding: 0 10px;
+  border-radius: 8px;
+  font-size: 11px;
+}
+.novaris-publish,
+.novaris-primary-button {
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 8px;
+  background: #f5f5f5;
+  color: #090909 !important;
+  font-size: 11px;
+  font-weight: 750;
+  box-shadow: none;
+}
+.novaris-publish:hover,
+.novaris-primary-button:hover {
+  background: #d4d4d4;
+  color: #090909 !important;
+}
+.novaris-page {
+  width: min(1280px, 100%);
+  padding-top: clamp(34px, 5vw, 62px);
+}
+.novaris-page-heading {
+  margin-bottom: 30px;
+}
+.novaris-metric,
+.novaris-shortcut,
+.novaris-template-card,
+.novaris-deploy-card {
+  border-radius: 11px;
+  background: #101010;
+  border-color: rgba(255,255,255,.11);
+}
+.novaris-metric {
+  min-height: 148px;
+}
+.novaris-shortcut:hover,
+.novaris-template-card:hover,
+.novaris-deploy-card:hover {
+  border-color: rgba(255,255,255,.3);
+  background: #171717;
+}
+.novaris-provider-list {
+  border-radius: 10px;
+}
+.novaris-builder-intro {
+  max-width: 1160px;
+  padding-top: clamp(32px, 6vh, 68px);
+}
+.novaris-builder-heading {
+  gap: clamp(28px, 5vw, 68px);
+}
+.novaris-builder-heading h1 {
+  max-width: 650px;
+}
+.novaris-visual-window {
+  transform: perspective(900px) rotateY(-5deg) rotateX(2deg);
+}
+.novaris-builder-starter {
+  min-height: 126px;
+  border-radius: 10px;
+  background: #111;
+}
+.novaris-builder-starter:hover {
+  border-color: rgba(255,255,255,.32);
+  background: #1a1a1a;
+}
+.novaris-builder-capabilities {
+  border-top-color: rgba(255,255,255,.12);
+}
+.novaris-workbench-frame {
+  border-radius: 11px !important;
+  border-color: rgba(255,255,255,.14) !important;
+}
+.novaris-workbench-toolbar {
+  min-height: 52px;
+}
+.novaris-workbench-frame button:focus-visible,
+.novaris-topbar a:focus-visible,
+.novaris-page a:focus-visible {
+  outline: 2px solid #e5e5e5;
+  outline-offset: 3px;
+}
+@media (max-width: 900px) {
+  .novaris-topbar {
+    min-height: 0;
+    padding: 10px 14px;
+  }
+  .novaris-header-divider {
+    display: none;
+  }
+  .novaris-cloud-status {
+    display: none;
+  }
+}
+@media (max-width: 600px) {
+  .novaris-topbar {
+    gap: 8px;
+    padding: 9px 12px;
+  }
+  .novaris-brand-lockup {
+    gap: 5px;
+  }
+  .novaris-brand-name {
+    font-size: 13px;
+  }
+  .novaris-brand-product {
+    font-size: 8px;
+  }
+  .novaris-nav {
+    width: 100%;
+    gap: 4px;
+    padding: 2px 0 4px;
+  }
+  .novaris-nav-link {
+    min-height: 34px;
+    padding: 0 10px;
+    font-size: 10px;
+  }
+  .novaris-publish {
+    min-height: 33px;
+  }
+  .novaris-builder-intro {
+    padding: 24px 14px 20px;
+  }
+  .novaris-builder-heading {
+    padding: 28px 0 24px;
+  }
+  .novaris-builder-heading h1 {
+    font-size: clamp(39px, 11vw, 48px);
+  }
+}
