@@ -36,9 +36,12 @@ export function MissionControl() {
     {
       id: 'design',
       label: 'Design Inspector',
-      detail: 'Open Preview and use its element inspector',
+      detail: 'Select and edit elements in the live Preview',
       icon: 'i-ph:paint-brush',
-      run: () => openView('preview'),
+      run: () => {
+        workbenchStore.designMode.set(true);
+        openView('preview');
+      },
     },
     {
       id: 'logs',
@@ -103,7 +106,10 @@ export function MissionControl() {
           type="button"
           title="Design inspector"
           aria-label="Open Design Inspector"
-          onClick={() => openView('preview')}
+          onClick={() => {
+            workbenchStore.designMode.set(true);
+            openView('preview');
+          }}
         >
           <i className="i-ph:paint-brush" />
           <span>Design</span>
