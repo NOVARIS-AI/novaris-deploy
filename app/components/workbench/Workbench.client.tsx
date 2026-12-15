@@ -292,7 +292,6 @@ const FileModifiedDropdown = memo(
 
 export const Workbench = memo(
   ({
-    chatStarted,
     isStreaming,
     metadata: _metadata,
     updateChatMestaData: _updateChatMestaData,
@@ -425,148 +424,148 @@ export const Workbench = memo(
         className="z-workbench novaris-workbench"
       >
           <div
-            className={classNames(
-              'novaris-workbench-panel fixed top-[calc(var(--header-height)+1.2rem)] bottom-6 w-[var(--workbench-inner-width)] z-0 transition-[left,width] duration-200 bolt-ease-cubic-bezier',
-              {
-                'w-full': isSmallViewport,
-                'left-0': showWorkbench && isSmallViewport,
-                'left-[var(--workbench-left)]': showWorkbench,
-                'left-[100%]': !showWorkbench,
-              },
-            )}
-          >
-            <div className="absolute inset-0 px-2 lg:px-4">
-              <div className="h-full flex flex-col bg-bolt-elements-background-depth-2 border border-bolt-elements-borderColor shadow-sm rounded-lg overflow-hidden novaris-workbench-frame">
-                <div className="flex items-center px-3 py-2 border-b border-bolt-elements-borderColor gap-1.5 novaris-workbench-toolbar">
-                  <button
-                    className={`${showChat ? 'i-ph:sidebar-simple-fill' : 'i-ph:sidebar-simple'} text-lg text-bolt-elements-textSecondary mr-1`}
-                    disabled={!canHideChat || isSmallViewport}
-                    onClick={() => {
-                      if (canHideChat) {
-                        chatStore.setKey('showChat', !showChat);
-                      }
-                    }}
-                  />
-                  <div className="novaris-view-switcher">
-                    <Slider selected={selectedView} options={sliderOptions} setSelected={setSelectedView} />
-                  </div>
-                  <div className="ml-auto" />
-                  {selectedView === 'code' && (
-                    <div className="flex overflow-y-auto">
-                      {/* Export Chat Button */}
-                      <ExportChatButton exportChat={exportChat} />
-
-                      {/* Sync Button */}
-                      <div className="flex border border-bolt-elements-borderColor rounded-md overflow-hidden ml-1">
-                        <DropdownMenu.Root>
-                          <DropdownMenu.Trigger
-                            disabled={isSyncing || streaming}
-                            className="rounded-md items-center justify-center [&:is(:disabled,.disabled)]:cursor-not-allowed [&:is(:disabled,.disabled)]:opacity-60 px-3 py-1.5 text-xs bg-accent-500 text-white hover:text-bolt-elements-item-contentAccent [&:not(:disabled,.disabled)]:hover:bg-bolt-elements-button-primary-backgroundHover outline-accent-500 flex gap-1.7"
-                          >
-                            {isSyncing ? 'Syncing...' : 'Sync'}
-                            <span className={classNames('i-ph:caret-down transition-transform')} />
-                          </DropdownMenu.Trigger>
-                          <DropdownMenu.Content
-                            className={classNames(
-                              'min-w-[240px] z-[250]',
-                              'bg-bolt-elements-background-depth-1',
-                              'rounded-lg shadow-lg',
-                              'border border-bolt-elements-borderColor',
-                              'animate-in fade-in-0 zoom-in-95',
-                              'py-1',
-                            )}
-                            sideOffset={5}
-                            align="end"
-                          >
-                            <DropdownMenu.Item
-                              className={classNames(
-                                'cursor-pointer flex items-center w-full px-4 py-2 text-sm text-bolt-elements-textPrimary hover:bg-bolt-elements-item-backgroundActive gap-2 rounded-md group relative',
-                              )}
-                              onClick={handleSyncFiles}
-                              disabled={isSyncing}
-                            >
-                              <div className="flex items-center gap-2">
-                                {isSyncing ? (
-                                  <div className="i-ph:spinner" />
-                                ) : (
-                                  <div className="i-ph:cloud-arrow-down" />
-                                )}
-                                <span>{isSyncing ? 'Syncing...' : 'Sync Files'}</span>
-                              </div>
-                            </DropdownMenu.Item>
-                          </DropdownMenu.Content>
-                        </DropdownMenu.Root>
-                      </div>
-                    </div>
-                  )}
-
-                  {selectedView === 'diff' && (
-                    <FileModifiedDropdown fileHistory={fileHistory} onSelectFile={handleSelectFile} />
-                  )}
-                  <IconButton
-                    icon="i-ph:x-circle"
-                    className="-mr-1"
-                    size="xl"
-                    onClick={() => {
-                      workbenchStore.showWorkbench.set(false);
-                    }}
-                  />
+          className={classNames(
+            'novaris-workbench-panel fixed top-[calc(var(--header-height)+1.2rem)] bottom-6 w-[var(--workbench-inner-width)] z-0 transition-[left,width] duration-200 bolt-ease-cubic-bezier',
+            {
+              'w-full': isSmallViewport,
+              'left-0': showWorkbench && isSmallViewport,
+              'left-[var(--workbench-left)]': showWorkbench,
+              'left-[100%]': !showWorkbench,
+            },
+          )}
+        >
+          <div className="absolute inset-0 px-2 lg:px-4">
+            <div className="h-full flex flex-col bg-bolt-elements-background-depth-2 border border-bolt-elements-borderColor shadow-sm rounded-lg overflow-hidden novaris-workbench-frame">
+              <div className="flex items-center px-3 py-2 border-b border-bolt-elements-borderColor gap-1.5 novaris-workbench-toolbar">
+                <button
+                  className={`${showChat ? 'i-ph:sidebar-simple-fill' : 'i-ph:sidebar-simple'} text-lg text-bolt-elements-textSecondary mr-1`}
+                  disabled={!canHideChat || isSmallViewport}
+                  onClick={() => {
+                    if (canHideChat) {
+                      chatStore.setKey('showChat', !showChat);
+                    }
+                  }}
+                />
+                <div className="novaris-view-switcher">
+                  <Slider selected={selectedView} options={sliderOptions} setSelected={setSelectedView} />
                 </div>
-                <Group orientation="vertical" className="flex-1 min-h-0">
-                  <Panel defaultSize={showTerminal ? 100 - DEFAULT_TERMINAL_SIZE : '100%'} minSize={20}>
-                    <div className="relative h-full overflow-hidden">
-                      <View initial={{ x: '0%' }} animate={{ x: selectedView === 'code' ? '0%' : '-100%' }}>
-                        <EditorPanel
-                          editorDocument={currentDocument}
-                          isStreaming={isStreaming}
-                          selectedFile={selectedFile}
-                          files={files}
-                          unsavedFiles={unsavedFiles}
-                          fileHistory={fileHistory}
-                          onFileSelect={onFileSelect}
-                          onEditorScroll={onEditorScroll}
-                          onEditorChange={onEditorChange}
-                          onFileSave={onFileSave}
-                          onFileReset={onFileReset}
-                        />
-                      </View>
-                      {loadedViews.has('diff') ? (
-                        <View
-                          initial={{ x: '100%' }}
-                          animate={{ x: selectedView === 'diff' ? '0%' : selectedView === 'code' ? '100%' : '-100%' }}
+                <div className="ml-auto" />
+                {selectedView === 'code' && (
+                  <div className="flex overflow-y-auto">
+                    {/* Export Chat Button */}
+                    <ExportChatButton exportChat={exportChat} />
+
+                    {/* Sync Button */}
+                    <div className="flex border border-bolt-elements-borderColor rounded-md overflow-hidden ml-1">
+                      <DropdownMenu.Root>
+                        <DropdownMenu.Trigger
+                          disabled={isSyncing || streaming}
+                          className="rounded-md items-center justify-center [&:is(:disabled,.disabled)]:cursor-not-allowed [&:is(:disabled,.disabled)]:opacity-60 px-3 py-1.5 text-xs bg-accent-500 text-white hover:text-bolt-elements-item-contentAccent [&:not(:disabled,.disabled)]:hover:bg-bolt-elements-button-primary-backgroundHover outline-accent-500 flex gap-1.7"
                         >
-                          <Suspense
-                            fallback={
-                              <div className="flex items-center justify-center h-full">
-                                <div className="i-ph:spinner animate-spin text-2xl text-bolt-elements-textTertiary" />
-                              </div>
-                            }
+                          {isSyncing ? 'Syncing...' : 'Sync'}
+                          <span className={classNames('i-ph:caret-down transition-transform')} />
+                        </DropdownMenu.Trigger>
+                        <DropdownMenu.Content
+                          className={classNames(
+                            'min-w-[240px] z-[250]',
+                            'bg-bolt-elements-background-depth-1',
+                            'rounded-lg shadow-lg',
+                            'border border-bolt-elements-borderColor',
+                            'animate-in fade-in-0 zoom-in-95',
+                            'py-1',
+                          )}
+                          sideOffset={5}
+                          align="end"
+                        >
+                          <DropdownMenu.Item
+                            className={classNames(
+                              'cursor-pointer flex items-center w-full px-4 py-2 text-sm text-bolt-elements-textPrimary hover:bg-bolt-elements-item-backgroundActive gap-2 rounded-md group relative',
+                            )}
+                            onClick={handleSyncFiles}
+                            disabled={isSyncing}
                           >
-                            <DiffView fileHistory={fileHistory} setFileHistory={setFileHistory} />
-                          </Suspense>
-                        </View>
-                      ) : null}
-                      {loadedViews.has('preview') ? (
-                        <View initial={{ x: '100%' }} animate={{ x: selectedView === 'preview' ? '0%' : '100%' }}>
-                          <Suspense
-                            fallback={
-                              <div className="flex items-center justify-center h-full">
-                                <div className="i-ph:spinner animate-spin text-2xl text-bolt-elements-textTertiary" />
-                              </div>
-                            }
-                          >
-                            <Preview selectedElement={selectedElement} setSelectedElement={setSelectedElement} />
-                          </Suspense>
-                        </View>
-                      ) : null}
+                            <div className="flex items-center gap-2">
+                              {isSyncing ? (
+                                <div className="i-ph:spinner" />
+                              ) : (
+                                <div className="i-ph:cloud-arrow-down" />
+                              )}
+                              <span>{isSyncing ? 'Syncing...' : 'Sync Files'}</span>
+                            </div>
+                          </DropdownMenu.Item>
+                        </DropdownMenu.Content>
+                      </DropdownMenu.Root>
                     </div>
-                  </Panel>
-                  <Separator />
-                  <TerminalTabs />
-                </Group>
+                  </div>
+                )}
+
+                {selectedView === 'diff' && (
+                  <FileModifiedDropdown fileHistory={fileHistory} onSelectFile={handleSelectFile} />
+                )}
+                <IconButton
+                  icon="i-ph:x-circle"
+                  className="-mr-1"
+                  size="xl"
+                  onClick={() => {
+                    workbenchStore.showWorkbench.set(false);
+                  }}
+                />
               </div>
+              <Group orientation="vertical" className="flex-1 min-h-0">
+                <Panel defaultSize={showTerminal ? 100 - DEFAULT_TERMINAL_SIZE : '100%'} minSize={20}>
+                  <div className="relative h-full overflow-hidden">
+                    <View initial={{ x: '0%' }} animate={{ x: selectedView === 'code' ? '0%' : '-100%' }}>
+                      <EditorPanel
+                        editorDocument={currentDocument}
+                        isStreaming={isStreaming}
+                        selectedFile={selectedFile}
+                        files={files}
+                        unsavedFiles={unsavedFiles}
+                        fileHistory={fileHistory}
+                        onFileSelect={onFileSelect}
+                        onEditorScroll={onEditorScroll}
+                        onEditorChange={onEditorChange}
+                        onFileSave={onFileSave}
+                        onFileReset={onFileReset}
+                      />
+                    </View>
+                    {loadedViews.has('diff') ? (
+                      <View
+                        initial={{ x: '100%' }}
+                        animate={{ x: selectedView === 'diff' ? '0%' : selectedView === 'code' ? '100%' : '-100%' }}
+                      >
+                        <Suspense
+                          fallback={
+                            <div className="flex items-center justify-center h-full">
+                              <div className="i-ph:spinner animate-spin text-2xl text-bolt-elements-textTertiary" />
+                            </div>
+                          }
+                        >
+                          <DiffView fileHistory={fileHistory} setFileHistory={setFileHistory} />
+                        </Suspense>
+                      </View>
+                    ) : null}
+                    {loadedViews.has('preview') ? (
+                      <View initial={{ x: '100%' }} animate={{ x: selectedView === 'preview' ? '0%' : '100%' }}>
+                        <Suspense
+                          fallback={
+                            <div className="flex items-center justify-center h-full">
+                              <div className="i-ph:spinner animate-spin text-2xl text-bolt-elements-textTertiary" />
+                            </div>
+                          }
+                        >
+                          <Preview selectedElement={selectedElement} setSelectedElement={setSelectedElement} />
+                        </Suspense>
+                      </View>
+                    ) : null}
+                  </div>
+                </Panel>
+                <Separator />
+                <TerminalTabs />
+              </Group>
             </div>
           </div>
+        </div>
       </motion.div>
     );
   },
