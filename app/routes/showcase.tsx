@@ -157,7 +157,7 @@ export default function Showcase() {
           <div>
             <span className="novaris-eyebrow">WHAT YOU CAN BUILD</span>
             <h1>Ideas, meet real products.</h1>
-            <p>Explore product patterns and open-source engineering references. Send a reference into the NOVARIS builder to research it or turn its ideas into an original feature.</p>
+            <p>Explore product patterns and open-source engineering references. Send a reference into the NOVARIS builder to research it or turn its ideas into an original NOVARIS feature.</p>
           </div>
           <Link to="/" viewTransition className="novaris-primary-button">
             <span className="i-ph:sparkle" /> Start building
