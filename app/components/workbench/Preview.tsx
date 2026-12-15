@@ -182,14 +182,15 @@ export const Preview = memo(({ selectedElement, setSelectedElement }: PreviewPro
     resetInspectorEdits,
     closeInspectorPanel,
     toggleInspectorMode,
+    setInspectorMode,
   } = usePreviewInspector(iframeRef, selectedElement, setSelectedElement);
 
   useEffect(() => {
     if (designMode && !isInspectorMode) {
-      toggleInspectorMode();
+      setInspectorMode(true);
       workbenchStore.designMode.set(false);
     }
-  }, [designMode, isInspectorMode, toggleInspectorMode]);
+  }, [designMode, setInspectorMode]);
 
   return (
     <div ref={containerRef} className={`w-full h-full flex flex-col relative`}>
