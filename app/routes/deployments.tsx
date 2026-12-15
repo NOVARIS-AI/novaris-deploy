@@ -121,9 +121,9 @@ export default function Deployments() {
           <div>
             <h2>Cloudflare platform runtime</h2>
             <p>
-              NOVARIS Deploy itself is served through Cloudflare. The platform health endpoint is{' '}
-              {label(cloudStatus).toLowerCase()}. Direct deployment of each user's generated project to Cloudflare Pages
-              still needs its own publishing adapter, so we won't mark that feature as ready yet.
+              NOVARIS Deploy itself is served through Cloudflare, and its platform health endpoint is{' '}
+              {label(cloudStatus).toLowerCase()}. Publishing each user's generated application to Cloudflare Pages is
+              not enabled yet; it requires a separate publishing adapter and securely configured runtime credentials.
             </p>
           </div>
           <span className={cloudStatus === 'connected' ? 'novaris-status ready' : 'novaris-status'}>
