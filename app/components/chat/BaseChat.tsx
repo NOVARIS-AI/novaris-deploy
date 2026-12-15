@@ -400,7 +400,7 @@ export const BaseChat = React.forwardRef<HTMLDivElement, BaseChatProps>(
         ref={ref}
         className={classNames(
           styles.BaseChat,
-          'novaris-mission-shell relative flex h-full min-h-0 w-full min-w-0 flex-col overflow-hidden bg-[#09090b] text-zinc-100',
+          'novaris-mission-shell relative flex h-full min-h-0 w-full min-w-0 flex-row overflow-hidden bg-[#09090b] text-zinc-100',
         )}
         data-chat-visible={showChat}
       >
