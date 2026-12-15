@@ -224,6 +224,24 @@ export async function streamText(props: {
       },
     }) ?? getSystemPrompt();
 
+  const isNovarisResearchTask = processedMessages.some(
+    (message) => message.role === 'user' && getMessageText(message).includes('NOVARIS_RESEARCH_TASK:'),
+  );
+
+  if (isNovarisResearchTask) {
+    systemPrompt = `${systemPrompt} 
+
+<novaris_research_workflow>
+This request was launched from the NOVARIS Research Library. Treat it as an implementation workflow, not a generic discussion.
+1. Inspect the current NOVARIS project first using the available project tools. Identify existing components, conventions, dependencies, and tests; preserve working code.
+2. Research the supplied public reference using the enabled web_search and web_fetch tools. Open the source repository's LICENSE and relevant documentation/source files where possible. Never claim to have inspected content unless a tool returned it.
+3. Compare the reference with NOVARIS. Report what is already present, what is missing, and the smallest useful NOVARIS-native implementation.
+4. Check license compatibility, dependency health, security and accessibility. Do not copy branding, proprietary assets, secrets, or whole repositories. Do not import code with unclear licensing.
+5. In Agent Mode, make the requested safe implementation in the existing project, then run relevant checks and inspect their actual results. Repair failures where feasible. If an external license or security review blocks code reuse, implement an original equivalent instead.
+6. Keep the user informed with concise progress updates and cite/source-link research claims. Never invent successful builds, tests, previews, or deployments.
+</novaris_research_workflow>`;
+  }
+
   // Inject workstyle commentary guidance for build mode
   if (chatMode === 'build') {
     systemPrompt = withDevelopmentCommentaryWorkstyle(systemPrompt);
