@@ -89,3 +89,67 @@ body { background:var(--novaris-bg); color:var(--novaris-text); }
   .novaris-account-link { display:none; }
   .novaris-publish { min-height:33px; }
 }
+
+
+/* AI builder start screen */
+.novaris-builder-intro {
+  width:min(1080px,100%); margin:0 auto; padding:clamp(26px,5vh,54px) clamp(18px,4vw,42px) 34px;
+}
+.novaris-builder-kicker { display:flex; align-items:center; gap:10px; color:#a1a1aa; font-size:10px; font-weight:800; letter-spacing:.17em; }
+.novaris-builder-mark { display:grid; place-items:center; width:25px; height:25px; border:1px solid rgba(255,255,255,.28); border-radius:7px; background:#f4f4f5; color:#09090b; font-size:12px; font-weight:900; letter-spacing:0; }
+.novaris-builder-live { display:inline-flex; align-items:center; gap:6px; margin-left:auto; padding:6px 9px; border:1px solid var(--novaris-line); border-radius:20px; color:#a1a1aa; font-size:9px; letter-spacing:.1em; }
+.novaris-builder-live i,.novaris-visual-status i { width:6px; height:6px; border-radius:50%; background:#d4d4d8; box-shadow:0 0 10px rgba(255,255,255,.3); }
+.novaris-builder-heading { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(260px,.9fr); align-items:center; gap:38px; padding:46px 0 38px; }
+.novaris-builder-overline { margin:0 0 15px; color:#a1a1aa; font-size:10px; font-weight:800; letter-spacing:.22em; }
+.novaris-builder-heading h1 { margin:0; color:#fafafa; font-size:clamp(42px,6vw,68px); font-weight:750; letter-spacing:-.075em; line-height:.99; }
+.novaris-builder-heading h1 span { color:#a1a1aa; }
+.novaris-builder-description { max-width:470px; margin:19px 0 0; color:#92929d; font-size:14px; line-height:1.8; }
+.novaris-builder-visual { display:flex; justify-content:center; perspective:900px; }
+.novaris-visual-window { width:min(100%,390px); overflow:hidden; border:1px solid rgba(255,255,255,.15); border-radius:13px; background:#101014; box-shadow:0 25px 70px rgba(0,0,0,.42); transform:rotateY(-8deg) rotateX(3deg); }
+.novaris-visual-toolbar { display:flex; align-items:center; gap:5px; height:34px; padding:0 11px; border-bottom:1px solid var(--novaris-line); background:#17171b; }
+.novaris-visual-toolbar i { width:6px; height:6px; border-radius:50%; background:#71717a; }
+.novaris-visual-toolbar span { margin-left:9px; color:#a1a1aa; font-size:9px; }
+.novaris-visual-content { display:flex; gap:12px; min-height:152px; padding:13px; }
+.novaris-visual-sidebar { display:flex; width:53px; flex-direction:column; gap:11px; padding:7px; border:1px solid var(--novaris-line); border-radius:6px; background:#151519; }
+.novaris-visual-sidebar b { width:20px; height:7px; margin-bottom:5px; border-radius:2px; background:#d4d4d8; }
+.novaris-visual-sidebar i { width:100%; height:4px; border-radius:4px; background:#3f3f46; }
+.novaris-visual-main { display:flex; flex:1; flex-direction:column; gap:9px; padding:8px; }
+.novaris-visual-main b { width:43%; height:8px; border-radius:3px; background:#e4e4e7; }
+.novaris-visual-main>span { width:78%; height:5px; border-radius:4px; background:#3f3f46; }
+.novaris-visual-main>span:nth-of-type(2) { width:58%; }
+.novaris-visual-main>div { display:grid; grid-template-columns:repeat(3,1fr); gap:7px; margin-top:6px; }
+.novaris-visual-main>div i { height:48px; border:1px solid rgba(255,255,255,.12); border-radius:5px; background:linear-gradient(145deg,#303036,#17171b); }
+.novaris-visual-status { display:flex; align-items:center; gap:7px; padding:9px 12px; border-top:1px solid var(--novaris-line); color:#a1a1aa; font-size:9px; }
+.novaris-visual-status span { margin-left:auto; color:#e4e4e7; font-size:8px; font-weight:800; letter-spacing:.12em; }
+.novaris-builder-section-label { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px; color:#a1a1aa; font-size:9px; font-weight:800; letter-spacing:.16em; }
+.novaris-builder-section-label span:last-child { color:#71717a; }
+.novaris-builder-starters { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:9px; }
+.novaris-builder-starter { position:relative; display:flex; min-width:0; min-height:118px; flex-direction:column; align-items:flex-start; padding:13px; border:1px solid var(--novaris-line); border-radius:10px; background:linear-gradient(145deg,#141418,#0d0d10); text-align:left; transition:transform .18s,border-color .18s,background .18s; }
+.novaris-builder-starter:hover { transform:translateY(-3px); border-color:rgba(255,255,255,.28); background:#19191e; }
+.novaris-starter-index { position:absolute; top:12px; right:12px; color:#52525b; font-size:9px; font-weight:700; }
+.novaris-starter-icon { display:grid; place-items:center; width:31px; height:31px; border:1px solid rgba(255,255,255,.13); border-radius:8px; background:rgba(255,255,255,.06); color:#e4e4e7; font-size:16px; }
+.novaris-starter-copy { display:flex; min-width:0; flex-direction:column; gap:5px; margin-top:15px; }
+.novaris-starter-copy strong { color:#f4f4f5; font-size:11px; font-weight:750; }
+.novaris-starter-copy small { color:#85858f; font-size:9px; line-height:1.45; }
+.novaris-starter-arrow { position:absolute; right:12px; bottom:12px; color:#71717a; font-size:12px; }
+.novaris-builder-capabilities { display:flex; flex-wrap:wrap; align-items:center; gap:17px; margin-top:20px; padding-top:16px; border-top:1px solid var(--novaris-line); }
+.novaris-builder-capabilities span { display:inline-flex; align-items:center; gap:7px; color:#777781; font-size:10px; }
+.novaris-builder-capabilities i { color:#c4c4ca; font-size:13px; }
+#intro .novaris-builder-starter:focus-visible { outline:2px solid #d4d4d8; outline-offset:3px; }
+#intro ~ * { min-width:0; }
+@media(max-width:800px) {
+  .novaris-builder-heading { grid-template-columns:1fr; gap:24px; padding:34px 0 28px; }
+  .novaris-builder-visual { justify-content:flex-start; }
+  .novaris-visual-window { transform:none; }
+  .novaris-builder-starters { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:480px) {
+  .novaris-builder-intro { padding:25px 14px 24px; }
+  .novaris-builder-heading { padding:28px 0 24px; }
+  .novaris-builder-heading h1 { font-size:44px; }
+  .novaris-builder-description { font-size:12px; }
+  .novaris-builder-starters { gap:7px; }
+  .novaris-builder-starter { min-height:110px; padding:11px; }
+  .novaris-builder-capabilities { gap:11px; }
+  .novaris-builder-capabilities span { font-size:9px; }
+}
