@@ -17,6 +17,8 @@ export default [
   { file: 'routes/dashboard.tsx', path: '/dashboard' },
   { file: 'routes/templates.tsx', path: '/templates' },
   { file: 'routes/deployments.tsx', path: '/deployments' },
+  { file: 'routes/showcase.tsx', path: '/showcase' },
+  { file: 'routes/settings.tsx', path: '/settings' },
   { file: 'routes/git.tsx', path: '/git' },
   { file: 'routes/starter.tsx', path: '/starter' },
   { file: 'routes/well-known.chrome-devtools.ts', path: '/.well-known/appspecific/com.chrome.devtools.json' },
