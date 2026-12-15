@@ -19,9 +19,27 @@ export function MissionControl() {
   };
 
   const actions: MissionAction[] = [
-    { id: 'preview', label: 'Open Preview', detail: 'View the running application', icon: 'i-ph:eye', run: () => openView('preview') },
-    { id: 'code', label: 'Open Code', detail: 'Edit project files', icon: 'i-ph:code', run: () => openView('code') },
-    { id: 'design', label: 'Design Inspector', detail: 'Inspect and select elements in Preview', icon: 'i-ph:paint-brush', run: () => openView('preview') },
+    {
+      id: 'preview',
+      label: 'Open Preview',
+      detail: 'View the running application',
+      icon: 'i-ph:eye',
+      run: () => openView('preview'),
+    },
+    {
+      id: 'code',
+      label: 'Open Code',
+      detail: 'Edit project files',
+      icon: 'i-ph:code',
+      run: () => openView('code'),
+    },
+    {
+      id: 'design',
+      label: 'Design Inspector',
+      detail: 'Open Preview and use its element inspector',
+      icon: 'i-ph:paint-brush',
+      run: () => openView('preview'),
+    },
     {
       id: 'logs',
       label: 'Open Logs',
@@ -32,7 +50,13 @@ export function MissionControl() {
         workbenchStore.toggleTerminal(true);
       },
     },
-    { id: 'diff', label: 'Review Changes', detail: 'Inspect modified files', icon: 'i-ph:git-diff', run: () => openView('diff') },
+    {
+      id: 'diff',
+      label: 'Review Changes',
+      detail: 'Inspect modified files',
+      icon: 'i-ph:git-diff',
+      run: () => openView('diff'),
+    },
   ];
 
   useEffect(() => {
@@ -49,6 +73,7 @@ export function MissionControl() {
     };
 
     window.addEventListener('keydown', onKeyDown);
+
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
@@ -74,7 +99,12 @@ export function MissionControl() {
           <i className="i-ph:code" />
           <span>Code</span>
         </button>
-        <button type="button" title="Design inspector" aria-label="Open Design Inspector" onClick={() => openView('preview')}>
+        <button
+          type="button"
+          title="Design inspector"
+          aria-label="Open Design Inspector"
+          onClick={() => openView('preview')}
+        >
           <i className="i-ph:paint-brush" />
           <span>Design</span>
         </button>
@@ -91,16 +121,27 @@ export function MissionControl() {
           <span>Logs</span>
         </button>
         <div className="novaris-rail-spacer" />
-        <button type="button" title="Command menu (Ctrl+K)" aria-label="Open command menu" onClick={() => setPaletteOpen(true)}>
+        <button
+          type="button"
+          title="Command menu (Ctrl+K)"
+          aria-label="Open command menu"
+          onClick={() => setPaletteOpen(true)}
+        >
           <i className="i-ph:command" />
           <span>Commands</span>
         </button>
       </nav>
 
       {paletteOpen && (
-        <div className="novaris-command-backdrop" role="presentation" onMouseDown={(event) => {
-          if (event.target === event.currentTarget) setPaletteOpen(false);
-        }}>
+        <div
+          className="novaris-command-backdrop"
+          role="presentation"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) {
+              setPaletteOpen(false);
+            }
+          }}
+        >
           <section className="novaris-command-palette" role="dialog" aria-modal="true" aria-label="Command menu">
             <div className="novaris-command-search">
               <i className="i-ph:magnifying-glass" />
@@ -117,7 +158,9 @@ export function MissionControl() {
             <div className="novaris-command-results">
               {filteredActions.map((action) => (
                 <button type="button" key={action.id} onClick={() => runAction(action)}>
-                  <span className="novaris-command-icon"><i className={action.icon} /></span>
+                  <span className="novaris-command-icon">
+                    <i className={action.icon} />
+                  </span>
                   <span className="novaris-command-copy">
                     <strong>{action.label}</strong>
                     <small>{action.detail}</small>
@@ -127,7 +170,14 @@ export function MissionControl() {
               ))}
               {filteredActions.length === 0 && <p className="novaris-command-empty">No matching commands.</p>}
             </div>
-            <footer><span><kbd>CTRL</kbd> + <kbd>K</kbd> to toggle</span><span><kbd>ESC</kbd> to close</span></footer>
+            <footer>
+              <span>
+                <kbd>CTRL</kbd> + <kbd>K</kbd> to toggle
+              </span>
+              <span>
+                <kbd>ESC</kbd> to close
+              </span>
+            </footer>
           </section>
         </div>
       )}
