@@ -138,6 +138,16 @@ const capabilityTracks = [
   ['Release workflow', 'Build checks, deployment targets, logs, environment settings and domain setup.'],
 ];
 
+function researchPrompt(title: string, detail: string, source: string) {
+  return [
+    "Use this item from the NOVARIS Research Library in my current NOVARIS project.",
+    `Reference: ${title}`,
+    `What to study: ${detail}`,
+    `Source: ${source}`,
+    "First inspect the existing NOVARIS codebase and identify the closest existing module. Research the reference and its current public documentation/source where possible. Then explain the useful patterns, compatibility, dependencies, security implications, and license obligations. Do not copy branding, proprietary assets, or whole repositories. Do not add dependencies or overwrite working modules blindly. Prefer adapting a small, clearly licensed component or implementing an original NOVARIS-native equivalent. If code reuse is proposed, show the exact files and license evidence and ask before importing it. If the reference cannot be accessed, say so and do not pretend it was inspected.",
+  ].join("\\n\\n");
+}
+
 export default function Showcase() {
   return (
     <div className="novaris-app-shell">
@@ -147,7 +157,7 @@ export default function Showcase() {
           <div>
             <span className="novaris-eyebrow">WHAT YOU CAN BUILD</span>
             <h1>Ideas, meet real products.</h1>
-            <p>Explore product patterns and open-source engineering references that can make NOVARIS more capable.</p>
+            <p>Explore product patterns and open-source engineering references. Send any reference straight into the NOVARIS builder to research it or turn its ideas into an original feature.</p>
           </div>
           <Link to="/" viewTransition className="novaris-primary-button">
             <span className="i-ph:sparkle" /> Start building
@@ -172,7 +182,10 @@ export default function Showcase() {
                 <h3>{item.name}</h3>
                 <p>{item.description}</p>
                 <div className="novaris-reference-build"><strong>Build with NOVARIS</strong><span>{item.build}</span></div>
-                <a href={item.url} target="_blank" rel="noreferrer">Visit reference <span className="i-ph:arrow-up-right" /></a>
+                <div className="novaris-reference-actions">
+                  <Link to={`/?prompt=${encodeURIComponent(researchPrompt(item.name, item.description + " Build inspiration: " + item.build, item.url))}`} viewTransition className="novaris-text-action">Use this pattern in NOVARIS <span className="i-ph:arrow-right" /></Link>
+                  <a href={item.url} target="_blank" rel="noreferrer">Visit reference <span className="i-ph:arrow-up-right" /></a>
+                </div>
               </article>
             ))}
           </div>
@@ -182,7 +195,7 @@ export default function Showcase() {
           <div className="novaris-section-heading">
             <div>
               <h2>Open-source engineering library</h2>
-              <p>GitHub repositories worth studying. Reuse only compatible code after checking the current license, dependencies and security posture.</p>
+              <p>Choose a repository to send its URL and engineering focus into the builder. NOVARIS will be asked to inspect compatibility, licensing and security before proposing any reuse.</p>
             </div>
             <span className="novaris-live-indicator">GitHub references</span>
           </div>
@@ -195,7 +208,10 @@ export default function Showcase() {
                 </div>
                 <p>{repo.focus}</p>
                 <div className="novaris-repo-action"><strong>How it can help</strong><span>{repo.action}</span></div>
-                <a href={repo.url} target="_blank" rel="noreferrer">Open GitHub repository <span className="i-ph:arrow-up-right" /></a>
+                <div className="novaris-reference-actions">
+                  <Link to={`/?prompt=${encodeURIComponent(researchPrompt(repo.name, repo.focus + " " + repo.action, repo.url))}`} viewTransition className="novaris-text-action">Research with NOVARIS <span className="i-ph:arrow-right" /></Link>
+                  <a href={repo.url} target="_blank" rel="noreferrer">Open GitHub repository <span className="i-ph:arrow-up-right" /></a>
+                </div>
               </article>
             ))}
           </div>
