@@ -1528,6 +1528,11 @@
 /* Keep the workspace visible before the first prompt. On phones, reserve
    the upper portion for chat and the lower portion for the live workspace. */
 @media (max-width: 1023px) {
+  .BaseChat .Chat {
+    height: 46%;
+    flex: 0 0 46%;
+  }
+
   .novaris-workbench > div {
     top: 46% !important;
     bottom: 0 !important;
