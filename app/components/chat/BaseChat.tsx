@@ -400,10 +400,31 @@ export const BaseChat = React.forwardRef<HTMLDivElement, BaseChatProps>(
         ref={ref}
         className={classNames(
           styles.BaseChat,
-          'relative flex h-full min-h-0 w-full min-w-0 overflow-hidden bg-[#09090b] text-zinc-100',
+          'relative flex h-full min-h-0 w-full min-w-0 flex-col overflow-hidden bg-[#0b0f14] text-zinc-100 novaris-mission-control',
         )}
         data-chat-visible={showChat}
       >
+        <header className="novaris-mission-topbar">
+          <a className="novaris-mission-brand" href="/" aria-label="NOVARIS home">
+            <span className="novaris-mission-mark">N</span>
+            <span><strong>NOVARIS</strong><small>MISSION CONTROL</small></span>
+          </a>
+          <div className="novaris-mission-project">
+            <span className="novaris-mission-status"><i /> WORKSPACE READY</span>
+            <span className="novaris-mission-separator">/</span>
+            <span>Untitled project</span>
+          </div>
+          <div className="novaris-mission-actions">
+            <button type="button" className="novaris-command-trigger" onClick={() => textareaRef?.current?.focus()} aria-label="Focus AI command input">
+              <i className="i-ph:magnifying-glass" />
+              <span>Ask NOVARIS</span>
+              <kbd>Ctrl K</kbd>
+            </button>
+            <button type="button" className="novaris-ai-trigger" onClick={() => textareaRef?.current?.focus()}>
+              <i className="i-ph:sparkle" /> AI Assistant
+            </button>
+          </div>
+        </header>
         {showSidebar && <ClientOnly>{() => <Menu />}</ClientOnly>}
         {chatStarted && showChat && (!showWorkbench || !shouldLoadWorkbench) && (
           <WorkbenchReopenButton
@@ -413,11 +434,29 @@ export const BaseChat = React.forwardRef<HTMLDivElement, BaseChatProps>(
             }}
           />
         )}
-        <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden lg:flex-row w-full h-full">
+        <div className="novaris-mission-shell flex min-h-0 min-w-0 flex-1 overflow-hidden w-full">
+          <nav className="novaris-mission-rail" aria-label="Workspace navigation">
+            <button type="button" className="active" aria-label="Preview" title="Preview" onClick={() => { workbenchStore.showWorkbench.set(true); workbenchStore.currentView.set('preview'); }}>
+              <i className="i-ph:monitor" /><span>Preview</span>
+            </button>
+            <button type="button" aria-label="Code editor" title="Code" onClick={() => { workbenchStore.showWorkbench.set(true); workbenchStore.currentView.set('code'); }}>
+              <i className="i-ph:code" /><span>Code</span>
+            </button>
+            <button type="button" aria-label="Changes" title="Changes" onClick={() => { workbenchStore.showWorkbench.set(true); workbenchStore.currentView.set('diff'); }}>
+              <i className="i-ph:git-diff" /><span>Changes</span>
+            </button>
+            <button type="button" aria-label="Terminal" title="Terminal" onClick={() => { workbenchStore.showWorkbench.set(true); workbenchStore.showTerminal.set(true); }}>
+              <i className="i-ph:terminal-window" /><span>Terminal</span>
+            </button>
+            <span className="novaris-rail-spacer" />
+            <button type="button" aria-label="Focus NOVARIS AI" title="NOVARIS AI" onClick={() => textareaRef?.current?.focus()}>
+              <i className="i-ph:sparkle" /><span>AI</span>
+            </button>
+          </nav>
           <div
             className={classNames(
               styles.Chat,
-              classNames('flex min-h-0 min-w-0 flex-1 flex-col h-full overflow-hidden', showWorkbench ? 'lg:flex-none lg:w-[var(--chat-min-width)] lg:max-w-[var(--chat-min-width)]' : 'lg:min-w-[var(--chat-min-width)]'),
+              classNames('novaris-ai-drawer flex min-h-0 min-w-0 flex-1 flex-col h-full overflow-hidden', showWorkbench ? 'lg:flex-none lg:w-[var(--chat-min-width)] lg:max-w-[var(--chat-min-width)]' : 'lg:min-w-[var(--chat-min-width)]'),
             )}
           >
             {!chatStarted && (

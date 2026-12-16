@@ -51,16 +51,16 @@ const viewTransition = { ease: cubicEasingFn };
 
 const sliderOptions: SliderOptions<WorkbenchViewType> = {
   left: {
+    value: 'preview',
+    text: 'Preview',
+  },
+  middle: {
     value: 'code',
     text: 'Code',
   },
-  middle: {
-    value: 'diff',
-    text: 'Diff',
-  },
   right: {
-    value: 'preview',
-    text: 'Preview',
+    value: 'diff',
+    text: 'Changes',
   },
 };
 
